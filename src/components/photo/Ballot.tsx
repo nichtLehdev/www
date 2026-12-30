@@ -75,7 +75,11 @@ export default function Ballot({
                     type="button"
                     aria-pressed={picks[points] === photo.id}
                     onClick={() => pick(points, photo.id)}
-                    className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-600 aria-pressed:border-slate-900 aria-pressed:bg-slate-900 aria-pressed:text-white dark:border-slate-700 dark:text-slate-300 dark:aria-pressed:border-white dark:aria-pressed:bg-white dark:aria-pressed:text-slate-900"
+                    // Faded when another photo holds these points. A tap moves them here.
+                    title={picks[points] && picks[points] !== photo.id ? 'Move these points here' : undefined}
+                    className={`rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-600 aria-pressed:border-slate-900 aria-pressed:bg-slate-900 aria-pressed:text-white dark:border-slate-700 dark:text-slate-300 dark:aria-pressed:border-white dark:aria-pressed:bg-white dark:aria-pressed:text-slate-900 ${
+                      picks[points] && picks[points] !== photo.id ? 'opacity-35' : ''
+                    }`}
                   >
                     {points} {points === 1 ? 'point' : 'points'}
                   </button>
