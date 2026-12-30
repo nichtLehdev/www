@@ -7,6 +7,7 @@ import { muted, secondaryButton } from '@/components/photo/styles'
 import { listMonths, phaseOf } from '@/lib/photo/months'
 import { getOwnPhoto } from '@/lib/photo/photos'
 import { getMember } from '@/lib/photo/session'
+import { myVotes } from '@/lib/photo/votes'
 import { signOut } from './actions'
 
 // Processing a large photo after upload can take a while.
@@ -33,6 +34,7 @@ export default async function PhotoChallengePage({
     [...running, ...(upcoming ? [upcoming] : [])].map(async (m) => ({
       month: m,
       own: await getOwnPhoto(member!.id, m.month),
+      voted: Object.keys(await myVotes(m.month, member!.id)).length > 0,
     })),
   )
 
@@ -42,8 +44,8 @@ export default async function PhotoChallengePage({
         <div className="space-y-6">
           <p className={muted}>Signed in as {member.name}.</p>
           {shown.length === 0 && <p className={muted}>The next theme is coming soon.</p>}
-          {shown.map(({ month, own }) => (
-            <MonthCard key={month.month} month={month} own={own} />
+          {shown.map(({ month, own, voted }) => (
+            <MonthCard key={month.month} month={month} own={own} voted={voted} />
           ))}
           <div className="flex items-center gap-3">
             {member.role === 'admin' && (

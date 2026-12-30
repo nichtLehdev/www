@@ -163,3 +163,17 @@ export const pendingUpload = pgTable("pending_upload", {
   month: text("month").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
+
+export const vote = pgTable(
+  "vote",
+  {
+    month: text("month").notNull().references(() => challengeMonth.month),
+    voterId: text("voter_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+    photoId: text("photo_id").notNull().references(() => photo.id, { onDelete: "cascade" }),
+    points: integer("points").notNull(), // 3, 2 or 1
+  },
+  (table) => [
+    uniqueIndex("vote_voter_photo_idx").on(table.voterId, table.photoId),
+    uniqueIndex("vote_voter_points_idx").on(table.month, table.voterId, table.points),
+  ],
+);

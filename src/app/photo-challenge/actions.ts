@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation'
 import { auth } from '@/lib/photo/auth'
 import * as photos from '@/lib/photo/photos'
 import { requireMember } from '@/lib/photo/session'
+import * as votes from '@/lib/photo/votes'
 import { revalidatePath } from 'next/cache'
 
 export async function signInWithDiscord(formData: FormData) {
@@ -34,7 +35,7 @@ async function report<T>(work: () => Promise<T>): Promise<T | { error: string }>
   try {
     return await work()
   } catch (error) {
-    if (error instanceof photos.UploadError) return { error: error.message }
+    if (error instanceof photos.UploadError || error instanceof votes.VoteError) return { error: error.message }
     console.error(error)
     return { error: 'Something went wrong. Please try again.' }
   }
@@ -66,4 +67,13 @@ export async function saveLabels(formData: FormData) {
     }),
   )
   revalidatePath('/photo-challenge')
+}
+
+export async function submitVotes(month: string, picks: string[]) {
+  const member = await requireMember()
+  return report(async () => {
+    await votes.castVotes(String(month), member.id, Array.isArray(picks) ? picks.map(String) : [])
+    revalidatePath('/photo-challenge')
+    return { done: true }
+  })
 }

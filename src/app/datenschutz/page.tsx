@@ -40,7 +40,7 @@ export default function DatenschutzPage() {
           &quot;edited&quot; labels you choose. Only signed-in members can see
           photos: others see yours from the start of voting, without your name
           until voting ends. Photos stay in the archive until you ask us to
-          delete them.
+          delete them. We store your votes to work out the ranking.
         </p>
         <h2 className={heading}>Cookies</h2>
         <p>

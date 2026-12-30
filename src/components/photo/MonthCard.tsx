@@ -1,13 +1,14 @@
 import { saveLabels } from '@/app/photo-challenge/actions'
 import { phaseOf, type Month } from '@/lib/photo/months'
 import { formatDeadline, monthName } from '@/lib/photo/time'
+import Link from 'next/link'
 import Labels from './Labels'
 import UploadForm from './UploadForm'
-import { muted, secondaryButton } from './styles'
+import { button, muted, secondaryButton } from './styles'
 
 type Own = { id: string; takenOnPhone: boolean; edited: boolean } | undefined
 
-export default function MonthCard({ month, own }: { month: Month; own: Own }) {
+export default function MonthCard({ month, own, voted }: { month: Month; own: Own; voted: boolean }) {
   const phase = phaseOf(month)
 
   return (
@@ -21,6 +22,15 @@ export default function MonthCard({ month, own }: { month: Month; own: Own }) {
         {phase === 'submit' && `Submit until ${formatDeadline(month.submitCloses)}. Others cannot see your photo yet.`}
         {phase === 'vote' && `Submissions are closed. Voting runs until ${formatDeadline(month.voteCloses)}.`}
       </p>
+
+      {phase === 'vote' && (
+        <div className="flex flex-wrap items-center gap-3">
+          <Link href={`/photo-challenge/vote/${month.month}`} className={button}>
+            {voted ? 'Change your vote' : 'Vote'}
+          </Link>
+          {voted && <span className={muted}>Your vote is saved.</span>}
+        </div>
+      )}
 
       {own && (
         <a href={`/photo-challenge/image/${own.id}/web`} target="_blank" className="block">
