@@ -1,11 +1,18 @@
 import 'server-only'
 
-// Looks people up in our Discord server with a bot that has no permissions.
-export type DiscordPerson = { id: string; name: string; username: string }
+// Reads our Discord server's member list with a bot that has no permissions.
+export type DiscordPerson = { id: string; name: string; username: string; avatar: string }
 
 type GuildMember = {
   nick?: string | null
-  user: { id: string; username: string; global_name?: string | null; bot?: boolean }
+  avatar?: string | null
+  user: {
+    id: string
+    username: string
+    global_name?: string | null
+    avatar?: string | null
+    bot?: boolean
+  }
 }
 
 async function guild<T>(path: string): Promise<T> {
@@ -19,16 +26,25 @@ async function guild<T>(path: string): Promise<T> {
   return res.json() as Promise<T>
 }
 
-const toPerson = ({ nick, user }: GuildMember): DiscordPerson => ({
-  id: user.id,
-  name: nick || user.global_name || user.username,
-  username: user.username,
+const avatarUrl = ({ user }: GuildMember) =>
+  user.avatar
+    ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=64`
+    : `https://cdn.discordapp.com/embed/avatars/${Number((BigInt(user.id) >> BigInt(22)) % BigInt(6))}.png`
+
+const toPerson = (member: GuildMember): DiscordPerson => ({
+  id: member.user.id,
+  name: member.nick || member.user.global_name || member.user.username,
+  username: member.user.username,
+  avatar: avatarUrl(member),
 })
 
-export async function searchPeople(query: string) {
-  const params = new URLSearchParams({ query, limit: '10' })
-  const members = await guild<GuildMember[]>(`/members/search?${params}`)
-  return members.filter((m) => !m.user.bot).map(toPerson)
+/** Everyone in the server except bots. One page covers up to 1000 members. */
+export async function listPeople() {
+  const members = await guild<GuildMember[]>('/members?limit=1000')
+  return members
+    .filter((m) => !m.user.bot)
+    .map(toPerson)
+    .sort((a, b) => a.name.localeCompare(b.name))
 }
 
 export async function getPerson(id: string) {

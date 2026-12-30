@@ -16,8 +16,8 @@ export default function DatenschutzPage() {
           then see your IP address.
         </p>
         <p>
-          To add friends, an admin can search the members of our Discord server
-          by name. For each person added, we store their Discord user ID and
+          To add friends, an admin can see the member list of our Discord server
+          (names and avatars), which we do not store. For each person added, we store their Discord user ID and
           display name before they first sign in.
         </p>
         <p>

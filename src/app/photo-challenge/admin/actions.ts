@@ -5,7 +5,7 @@ import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
 import { db } from '@/db'
 import { session, user } from '@/db/schema'
-import { getPerson, searchPeople, type DiscordPerson } from '@/lib/photo/discord'
+import { getPerson, listPeople, type DiscordPerson } from '@/lib/photo/discord'
 import * as invites from '@/lib/photo/invites'
 import * as preapprovals from '@/lib/photo/preapprovals'
 import { requireAdmin } from '@/lib/photo/session'
@@ -49,17 +49,13 @@ export async function setDisabled(formData: FormData) {
   revalidatePath(PATH)
 }
 
-export type SearchResult = { people: DiscordPerson[]; error?: string } | null
-
-export async function searchDiscord(_: SearchResult, formData: FormData): Promise<SearchResult> {
+export async function listDiscordPeople(): Promise<{ people: DiscordPerson[] } | { error: string }> {
   await requireAdmin()
-  const query = String(formData.get('query') ?? '').trim().slice(0, 32)
-  if (!query) return null
   try {
-    return { people: await searchPeople(query) }
+    return { people: await listPeople() }
   } catch (error) {
     console.error(error)
-    return { people: [], error: 'Discord search failed. Check the bot token and server ID.' }
+    return { error: 'Could not load the Discord members. Check the bot token and server ID.' }
   }
 }
 
