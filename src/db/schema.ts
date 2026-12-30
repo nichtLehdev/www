@@ -7,6 +7,7 @@ import {
   boolean,
   integer,
   index,
+  uniqueIndex,
 } from "drizzle-orm/pg-core";
 
 export const user = pgTable("user", {
@@ -126,5 +127,39 @@ export const preapproval = pgTable("preapproval", {
   discordId: text("discord_id").primaryKey(),
   name: text("name").notNull(),
   createdBy: text("created_by").references(() => user.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+// One row per month. The phase is derived from these three times.
+export const challengeMonth = pgTable("challenge_month", {
+  month: text("month").primaryKey(), // "2027-01"
+  theme: text("theme").notNull(),
+  submitOpens: timestamp("submit_opens", { withTimezone: true }).notNull(),
+  submitCloses: timestamp("submit_closes", { withTimezone: true }).notNull(), // voting opens
+  voteCloses: timestamp("vote_closes", { withTimezone: true }).notNull(),
+});
+
+export const photo = pgTable(
+  "photo",
+  {
+    id: text("id").primaryKey(), // random, so it says nothing about the author
+    month: text("month").notNull().references(() => challengeMonth.month),
+    userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+    webPath: text("web_path").notNull(),
+    thumbPath: text("thumb_path").notNull(),
+    width: integer("width").notNull(),
+    height: integer("height").notNull(),
+    takenOnPhone: boolean("taken_on_phone").default(false).notNull(),
+    edited: boolean("edited").default(false).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [uniqueIndex("photo_month_user_idx").on(table.month, table.userId)],
+);
+
+// Uploads that were allowed but not processed yet.
+export const pendingUpload = pgTable("pending_upload", {
+  pathname: text("pathname").primaryKey(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  month: text("month").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });

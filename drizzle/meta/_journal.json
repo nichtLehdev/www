@@ -15,6 +15,13 @@
       "when": 1798643173714,
       "tag": "0001_rapid_purple_man",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798643895499,
+      "tag": "0002_chief_butterfly",
+      "breakpoints": true
     }
   ]
 }

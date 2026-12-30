@@ -31,6 +31,17 @@ export default function DatenschutzPage() {
           taking part and Art. 6(1)(f) GDPR for security. Ask us to delete your
           account and its data at any time.
         </p>
+        <h2 className={heading}>Photos</h2>
+        <p>
+          A photo you submit is uploaded to Vercel Blob, a private file store.
+          We make a smaller copy and a thumbnail without any metadata, such as
+          location or camera data, and then delete your original. We also store
+          the month, the time of upload and the &quot;phone&quot; and
+          &quot;edited&quot; labels you choose. Only signed-in members can see
+          photos: others see yours from the start of voting, without your name
+          until voting ends. Photos stay in the archive until you ask us to
+          delete them.
+        </p>
         <h2 className={heading}>Cookies</h2>
         <p>
           Signing in sets cookies that are strictly necessary to sign you in and

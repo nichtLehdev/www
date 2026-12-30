@@ -4,11 +4,12 @@ import { and, eq, ne } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
 import { db } from '@/db'
-import { session, user } from '@/db/schema'
+import { challengeMonth, session, user } from '@/db/schema'
 import { getPerson, listPeople, type DiscordPerson } from '@/lib/photo/discord'
 import * as invites from '@/lib/photo/invites'
 import * as preapprovals from '@/lib/photo/preapprovals'
 import { requireAdmin } from '@/lib/photo/session'
+import { fromBerlinInput } from '@/lib/photo/time'
 
 const PATH = '/photo-challenge/admin'
 
@@ -71,4 +72,25 @@ export async function removePerson(formData: FormData) {
   await requireAdmin()
   await preapprovals.removePreapproval(String(formData.get('id')))
   revalidatePath(PATH)
+}
+
+export async function saveMonth(_: string | null, formData: FormData) {
+  await requireAdmin()
+  const month = String(formData.get('month'))
+  const theme = String(formData.get('theme') ?? '').trim().slice(0, 100)
+  const [submitOpens, submitCloses, voteCloses] = ['submitOpens', 'submitCloses', 'voteCloses'].map((name) =>
+    fromBerlinInput(String(formData.get(name))),
+  )
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month) || !theme) return 'Enter a theme.'
+  if (!submitOpens || !submitCloses || !voteCloses) return 'Enter all three times.'
+  if (submitOpens >= submitCloses || submitCloses >= voteCloses) return 'The three times must be in order.'
+
+  const values = { theme, submitOpens, submitCloses, voteCloses }
+  await db
+    .insert(challengeMonth)
+    .values({ month, ...values })
+    .onConflictDoUpdate({ target: challengeMonth.month, set: values })
+  revalidatePath(PATH)
+  revalidatePath('/photo-challenge')
+  return 'Saved.'
 }

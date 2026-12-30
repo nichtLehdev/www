@@ -4,13 +4,16 @@ import Link from 'next/link'
 import SubpageLayout from '@/components/SubpageLayout'
 import CreateInvite from '@/components/photo/CreateInvite'
 import DiscordSearch from '@/components/photo/DiscordSearch'
+import MonthForm from '@/components/photo/MonthForm'
 import { muted, secondaryButton } from '@/components/photo/styles'
 import { db } from '@/db'
 import { user } from '@/db/schema'
 import { discordIdFromEmail } from '@/lib/photo/auth'
 import { listOpenInvites } from '@/lib/photo/invites'
+import { listMonths, phaseOf } from '@/lib/photo/months'
 import { listPreapprovals } from '@/lib/photo/preapprovals'
 import { requireAdmin } from '@/lib/photo/session'
+import { defaultDeadlines, monthName, nextMonth, toBerlinInput, ZONE } from '@/lib/photo/time'
 import { removePerson, revokeInvite, setDisabled, setRole } from './actions'
 
 export const metadata: Metadata = {
@@ -21,7 +24,18 @@ export const metadata: Metadata = {
 const date = new Intl.DateTimeFormat('en-GB', {
   dateStyle: 'medium',
   timeStyle: 'short',
-  timeZone: 'Europe/Berlin',
+  timeZone: ZONE,
+})
+
+// The first month of the challenge.
+const FIRST_MONTH = '2027-01'
+
+const fields = (month: string, theme: string, times: ReturnType<typeof defaultDeadlines>) => ({
+  month,
+  theme,
+  submitOpens: toBerlinInput(times.submitOpens),
+  submitCloses: toBerlinInput(times.submitCloses),
+  voteCloses: toBerlinInput(times.voteCloses),
 })
 
 const heading = 'mb-4 text-xl font-semibold text-slate-900 dark:text-white'
@@ -34,6 +48,11 @@ export default async function AdminPage() {
     .select({ id: user.id, name: user.name, email: user.email, role: user.role, disabled: user.disabled })
     .from(user)
     .orderBy(asc(user.name))
+  const months = await listMonths()
+  const last = months.at(-1)
+  const newMonth = last ? nextMonth(last.month) : FIRST_MONTH
+  // Finished months stay out of the way; the newest comes first.
+  const editable = months.filter((m) => phaseOf(m) !== 'results').reverse()
   const invites = await listOpenInvites()
   const added = await listPreapprovals()
   // Discord IDs that need no Add button.
@@ -48,6 +67,22 @@ export default async function AdminPage() {
         <Link href="/photo-challenge" className={`${secondaryButton} inline-block`}>
           Back
         </Link>
+
+        <section className="space-y-4">
+          <h2 className={heading}>Themes and deadlines</h2>
+          <details open={editable.length === 0}>
+            <summary className={`${muted} cursor-pointer`}>Add {monthName(newMonth)}</summary>
+            <MonthForm key={newMonth} values={fields(newMonth, '', defaultDeadlines(newMonth))} />
+          </details>
+          {editable.map((m) => (
+            <details key={m.month}>
+              <summary className={`${muted} cursor-pointer`}>
+                {monthName(m.month)}: {m.theme}
+              </summary>
+              <MonthForm values={fields(m.month, m.theme, m)} />
+            </details>
+          ))}
+        </section>
 
         <section>
           <h2 className={heading}>Add from Discord</h2>

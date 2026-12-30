@@ -2,9 +2,15 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import SubpageLayout from '@/components/SubpageLayout'
 import DiscordButton from '@/components/photo/DiscordButton'
+import MonthCard from '@/components/photo/MonthCard'
 import { muted, secondaryButton } from '@/components/photo/styles'
+import { listMonths, phaseOf } from '@/lib/photo/months'
+import { getOwnPhoto } from '@/lib/photo/photos'
 import { getMember } from '@/lib/photo/session'
 import { signOut } from './actions'
+
+// Processing a large photo after upload can take a while.
+export const maxDuration = 60
 
 export const metadata: Metadata = {
   title: 'Photo challenge',
@@ -19,13 +25,26 @@ export default async function PhotoChallengePage({
   const member = await getMember()
   const { error } = await searchParams
 
+  // Months that are running now, plus the next one to come.
+  const months = member ? await listMonths() : []
+  const running = months.filter((m) => ['submit', 'vote'].includes(phaseOf(m)))
+  const upcoming = months.find((m) => phaseOf(m) === 'upcoming')
+  const shown = await Promise.all(
+    [...running, ...(upcoming ? [upcoming] : [])].map(async (m) => ({
+      month: m,
+      own: await getOwnPhoto(member!.id, m.month),
+    })),
+  )
+
   return (
     <SubpageLayout title="Photo challenge" subtitle="one theme, one photo, every month">
       {member ? (
         <div className="space-y-6">
-          <p className={muted}>
-            Signed in as {member.name}. The first theme is coming soon.
-          </p>
+          <p className={muted}>Signed in as {member.name}.</p>
+          {shown.length === 0 && <p className={muted}>The next theme is coming soon.</p>}
+          {shown.map(({ month, own }) => (
+            <MonthCard key={month.month} month={month} own={own} />
+          ))}
           <div className="flex items-center gap-3">
             {member.role === 'admin' && (
               <Link href="/photo-challenge/admin" className={secondaryButton}>
