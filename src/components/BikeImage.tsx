@@ -35,7 +35,7 @@ export default function BikeImage({
         className="object-cover"
         onError={() => setError(true)}
         sizes="(max-width: 672px) 100vw, 672px"
-        unoptimized
+        quality={85}
       />
     </div>
   )
