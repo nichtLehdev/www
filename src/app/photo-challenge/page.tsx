@@ -3,10 +3,13 @@ import Link from 'next/link'
 import SubpageLayout from '@/components/SubpageLayout'
 import DiscordButton from '@/components/photo/DiscordButton'
 import MonthCard from '@/components/photo/MonthCard'
+import ThemePick from '@/components/photo/ThemePick'
 import { muted, secondaryButton } from '@/components/photo/styles'
 import { listMonths, phaseOf } from '@/lib/photo/months'
 import { getOwnPhoto } from '@/lib/photo/photos'
+import { archive, themePicks } from '@/lib/photo/results'
 import { getMember } from '@/lib/photo/session'
+import { monthName } from '@/lib/photo/time'
 import { myVotes } from '@/lib/photo/votes'
 import { signOut } from './actions'
 
@@ -38,16 +41,36 @@ export default async function PhotoChallengePage({
     })),
   )
 
+  const picks = member ? await themePicks(member.id) : []
+  const latest = member ? (await archive())[0] : undefined
+  const used = months.map((m) => m.theme)
+
   return (
     <SubpageLayout title="Photo challenge" subtitle="one theme, one photo, every month">
       {member ? (
         <div className="space-y-6">
           <p className={muted}>Signed in as {member.name}.</p>
+          {latest && (
+            <p className={muted}>
+              <Link href={`/photo-challenge/results/${latest.month}`} className="underline">
+                Results for {monthName(latest.month)}: {latest.theme}
+              </Link>
+            </p>
+          )}
+          {picks.map((pick) => (
+            <ThemePick key={pick.month} month={pick.month} theme={pick.theme} used={used} />
+          ))}
           {shown.length === 0 && <p className={muted}>The next theme is coming soon.</p>}
           {shown.map(({ month, own, voted }) => (
             <MonthCard key={month.month} month={month} own={own} voted={voted} />
           ))}
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href="/photo-challenge/archive" className={secondaryButton}>
+              Archive
+            </Link>
+            <Link href="/photo-challenge/leaderboard" className={secondaryButton}>
+              Leaderboard
+            </Link>
             {member.role === 'admin' && (
               <Link href="/photo-challenge/admin" className={secondaryButton}>
                 Admin

@@ -10,7 +10,7 @@ import { db } from '@/db'
 import { user } from '@/db/schema'
 import { discordIdFromEmail } from '@/lib/photo/auth'
 import { listOpenInvites } from '@/lib/photo/invites'
-import { listMonths, phaseOf } from '@/lib/photo/months'
+import { listMonths } from '@/lib/photo/months'
 import { listPreapprovals } from '@/lib/photo/preapprovals'
 import { requireAdmin } from '@/lib/photo/session'
 import { defaultDeadlines, monthName, nextMonth, toBerlinInput, ZONE } from '@/lib/photo/time'
@@ -49,10 +49,12 @@ export default async function AdminPage() {
     .from(user)
     .orderBy(asc(user.name))
   const months = await listMonths()
-  const last = months.at(-1)
-  const newMonth = last ? nextMonth(last.month) : FIRST_MONTH
-  // Finished months stay out of the way; the newest comes first.
-  const editable = months.filter((m) => phaseOf(m) !== 'results').reverse()
+  // The first month without a row. A winner may already have created a later one.
+  let newMonth = FIRST_MONTH
+  while (months.some((m) => m.month === newMonth)) newMonth = nextMonth(newMonth)
+  const used = months.map((m) => m.theme)
+  // Finished months stay editable, so a wrong date can always be put right.
+  const editable = [...months].reverse()
   const invites = await listOpenInvites()
   const added = await listPreapprovals()
   // Discord IDs that need no Add button.
@@ -72,14 +74,14 @@ export default async function AdminPage() {
           <h2 className={heading}>Themes and deadlines</h2>
           <details open={editable.length === 0}>
             <summary className={`${muted} cursor-pointer`}>Add {monthName(newMonth)}</summary>
-            <MonthForm key={newMonth} values={fields(newMonth, '', defaultDeadlines(newMonth))} />
+            <MonthForm key={newMonth} values={fields(newMonth, '', defaultDeadlines(newMonth))} used={used} />
           </details>
           {editable.map((m) => (
             <details key={m.month}>
               <summary className={`${muted} cursor-pointer`}>
                 {monthName(m.month)}: {m.theme}
               </summary>
-              <MonthForm values={fields(m.month, m.theme, m)} />
+              <MonthForm values={fields(m.month, m.theme, m)} used={used} />
             </details>
           ))}
         </section>

@@ -2,6 +2,7 @@
 
 import { useActionState } from 'react'
 import { saveMonth } from '@/app/photo-challenge/admin/actions'
+import ThemeInput from './ThemeInput'
 import { button, input, muted } from './styles'
 
 type Values = { month: string; theme: string; submitOpens: string; submitCloses: string; voteCloses: string }
@@ -12,16 +13,13 @@ const TIMES = [
   ['voteCloses', 'Voting closes'],
 ] as const
 
-export default function MonthForm({ values }: { values: Values }) {
+export default function MonthForm({ values, used }: { values: Values; used: string[] }) {
   const [message, action, pending] = useActionState(saveMonth, null)
 
   return (
     <form action={action} className="mt-3 space-y-3">
       <input type="hidden" name="month" value={values.month} />
-      <label className="block text-sm">
-        <span className={muted}>Theme</span>
-        <input name="theme" required maxLength={100} defaultValue={values.theme} className={input} />
-      </label>
+      <ThemeInput initial={values.theme} used={used} />
       {TIMES.map(([name, label]) => (
         <label key={name} className="block text-sm">
           <span className={muted}>{label} (Berlin time)</span>

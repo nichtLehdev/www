@@ -85,7 +85,11 @@ export async function saveMonth(_: string | null, formData: FormData) {
   if (!submitOpens || !submitCloses || !voteCloses) return 'Enter all three times.'
   if (submitOpens >= submitCloses || submitCloses >= voteCloses) return 'The three times must be in order.'
 
-  const values = { theme, submitOpens, submitCloses, voteCloses }
+  // Changing a theme the winner chose is an override, so they cannot set it back.
+  const [before] = await db.select().from(challengeMonth).where(eq(challengeMonth.month, month))
+  const themeLocked = Boolean(before && (before.themeLocked || (before.themePickedBy && before.theme !== theme)))
+
+  const values = { theme, themeLocked, submitOpens, submitCloses, voteCloses }
   await db
     .insert(challengeMonth)
     .values({ month, ...values })

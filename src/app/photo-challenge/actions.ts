@@ -4,6 +4,7 @@ import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { auth } from '@/lib/photo/auth'
 import * as photos from '@/lib/photo/photos'
+import { pickTheme } from '@/lib/photo/results'
 import { requireMember } from '@/lib/photo/session'
 import * as votes from '@/lib/photo/votes'
 import { revalidatePath } from 'next/cache'
@@ -76,4 +77,11 @@ export async function submitVotes(month: string, picks: string[]) {
     revalidatePath('/photo-challenge')
     return { done: true }
   })
+}
+
+export async function saveTheme(formData: FormData) {
+  const member = await requireMember()
+  const theme = String(formData.get('theme') ?? '').trim().slice(0, 100)
+  if (theme) await pickTheme(member.id, String(formData.get('month')), theme)
+  revalidatePath('/photo-challenge')
 }

@@ -137,6 +137,8 @@ export const challengeMonth = pgTable("challenge_month", {
   submitOpens: timestamp("submit_opens", { withTimezone: true }).notNull(),
   submitCloses: timestamp("submit_closes", { withTimezone: true }).notNull(), // voting opens
   voteCloses: timestamp("vote_closes", { withTimezone: true }).notNull(),
+  themePickedBy: text("theme_picked_by").references(() => user.id, { onDelete: "set null" }),
+  themeLocked: boolean("theme_locked").default(false).notNull(), // the admin overrode the winner
 });
 
 export const photo = pgTable(
