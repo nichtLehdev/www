@@ -1,18 +1,17 @@
 import SubpageLayout from '@/components/SubpageLayout'
 import { spieltage } from './spieltage'
-import type { Spieltag, Match, StravaActivity } from './types'
+import { restDays } from './rest-days'
+import type { Spieltag, Match, StravaActivity, RestDay } from './types'
 
 const totalTarget = spieltage.reduce((s, d) => s + d.target, 0)
-const totalCovered = spieltage.reduce((s, d) => s + d.covered, 0)
-const totalBanked = spieltage.reduce((s, d) => {
-  if (d.status === 'pending') return s
-  const diff = d.target - d.covered
-  return diff > 0 ? s + diff : s
-}, 0)
+const restRides = restDays.flatMap((d) => d.strava)
+const totalCovered =
+  spieltage.reduce((s, d) => s + d.covered, 0) +
+  restRides.reduce((s, r) => s + r.km, 0)
 const totalPRs = spieltage.reduce(
   (s, d) => s + d.strava.reduce((a, r) => a + (r.prs ?? 0), 0),
   0,
-)
+) + restRides.reduce((a, r) => a + (r.prs ?? 0), 0)
 const daysCompleted = spieltage.filter((d) => d.status === 'done').length
 
 function matchKm(m: Match, walkConversion: boolean): number {
@@ -34,7 +33,7 @@ const STATUS_CONFIG: Record<Spieltag['status'], { label: string; banner: string;
     badge: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
   },
   banked: {
-    label: 'Banked',
+    label: 'Not completed',
     banner: 'bg-red-500 dark:bg-red-500',
     badge: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400',
   },
@@ -49,12 +48,12 @@ export default function WmChallengePage() {
   return (
     <SubpageLayout
       title="WM Challenge 2026"
-      subtitle="One World Cup. 38 match days. Every km counts."
+      subtitle="One World Cup. 34 match days. Every km counts."
     >
       {/* Stats overview */}
       <div className="mb-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
         <StatCard label="Covered" value={`~${Math.round(totalCovered)} km`} />
-        <StatCard label="Banked" value={`${Math.round(totalBanked)} km`} />
+        <StatCard label="Not completed" value={`${Math.round(totalTarget - totalCovered)} km`} />
         <StatCard label="Days done" value={`${daysCompleted} / ${spieltage.length}`} />
         <StatCard label="Strava PRs" value={String(totalPRs)} />
       </div>
@@ -76,6 +75,14 @@ export default function WmChallengePage() {
           />
         </div>
       </div>
+
+      {/* Closing note */}
+      <p className="mb-12 text-slate-600 dark:text-slate-400 leading-relaxed">
+        That&apos;s a wrap. The World Cup ended on July 19 with Spain beating
+        Argentina 1-0 after extra time. I covered {Math.round(totalCovered)} of{' '}
+        {Math.round(totalTarget)} km, which leaves{' '}
+        {Math.round(totalTarget - totalCovered)} km on the table.
+      </p>
 
       {/* Rules summary */}
       <details className="mb-12 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/40">
@@ -102,9 +109,12 @@ export default function WmChallengePage() {
           Spieltag Log
         </h2>
         <ul className="space-y-6">
-          {spieltage.map((day) => (
-            <SpieltagCard key={day.id} day={day} />
-          ))}
+          {spieltage.flatMap((day) => [
+            <SpieltagCard key={day.id} day={day} />,
+            ...restDays
+              .filter((rest) => rest.afterSpieltag === day.id)
+              .map((rest) => <RestDayCard key={`rest-${rest.number}`} day={rest} />),
+          ])}
         </ul>
       </section>
     </SubpageLayout>
@@ -155,12 +165,7 @@ function SpieltagCard({ day }: { day: Spieltag }) {
           </span>
           {day.status === 'partial' && (
             <span className="ml-2 rounded-full bg-amber-100 dark:bg-amber-900/30 px-2 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-400">
-              +{Math.round(day.target - day.covered)} banked
-            </span>
-          )}
-          {day.status === 'banked' && (
-            <span className="ml-2 rounded-full bg-red-100 dark:bg-red-900/30 px-2 py-0.5 text-xs font-medium text-red-700 dark:text-red-400">
-              +{day.target} banked
+              {Math.round(day.target - day.covered)} km short
             </span>
           )}
         </div>
@@ -221,6 +226,33 @@ function SpieltagCard({ day }: { day: Spieltag }) {
       )}
 
       {/* Note */}
+      {day.note && (
+        <div className="border-t border-slate-100 dark:border-slate-700/40 px-4 py-2.5">
+          <p className="text-xs text-slate-500 dark:text-slate-500 italic">
+            {day.note}
+          </p>
+        </div>
+      )}
+    </li>
+  )
+}
+
+function RestDayCard({ day }: { day: RestDay }) {
+  return (
+    <li className="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/40">
+      <div className="flex items-center gap-3 px-4 py-2 bg-slate-500">
+        <span className="font-semibold text-white text-sm">
+          Rest Day {day.number}
+        </span>
+        <span className="font-mono text-xs text-white/70">
+          {day.date}
+        </span>
+      </div>
+      <div className="space-y-2 px-4 py-3">
+        {day.strava.map((a, i) => (
+          <StravaCard key={i} activity={a} />
+        ))}
+      </div>
       {day.note && (
         <div className="border-t border-slate-100 dark:border-slate-700/40 px-4 py-2.5">
           <p className="text-xs text-slate-500 dark:text-slate-500 italic">

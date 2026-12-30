@@ -24,6 +24,14 @@ import { spieltag23 } from './spieltag-23'
 import { spieltag24 } from './spieltag-24'
 import { spieltag25 } from './spieltag-25'
 import { spieltag26 } from './spieltag-26'
+import { spieltag27 } from './spieltag-27'
+import { spieltag28 } from './spieltag-28'
+import { spieltag29 } from './spieltag-29'
+import { spieltag30 } from './spieltag-30'
+import { spieltag31 } from './spieltag-31'
+import { spieltag32 } from './spieltag-32'
+import { spieltag33 } from './spieltag-33'
+import { spieltag34 } from './spieltag-34'
 import type { Spieltag } from '../types'
 
 export const spieltage: Spieltag[] = [
@@ -53,4 +61,12 @@ export const spieltage: Spieltag[] = [
   spieltag24,
   spieltag25,
   spieltag26,
+  spieltag27,
+  spieltag28,
+  spieltag29,
+  spieltag30,
+  spieltag31,
+  spieltag32,
+  spieltag33,
+  spieltag34,
 ]

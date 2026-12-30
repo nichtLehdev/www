@@ -33,3 +33,11 @@ export interface Spieltag {
   strava: StravaActivity[]
   note?: string
 }
+
+export interface RestDay {
+  number: number
+  date: string
+  afterSpieltag: number
+  strava: StravaActivity[]
+  note?: string
+}

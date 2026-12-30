@@ -25,7 +25,7 @@ export default function BikingPage() {
             WM Challenge 2026
           </h2>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            One World Cup. 38 match days. Every km counts.
+            One World Cup. 34 match days. Every km counts.
           </p>
         </div>
       </Link>
