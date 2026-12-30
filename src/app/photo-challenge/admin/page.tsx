@@ -3,12 +3,15 @@ import { asc } from 'drizzle-orm'
 import Link from 'next/link'
 import SubpageLayout from '@/components/SubpageLayout'
 import CreateInvite from '@/components/photo/CreateInvite'
+import DiscordSearch from '@/components/photo/DiscordSearch'
 import { muted, secondaryButton } from '@/components/photo/styles'
 import { db } from '@/db'
 import { user } from '@/db/schema'
+import { discordIdFromEmail } from '@/lib/photo/auth'
 import { listOpenInvites } from '@/lib/photo/invites'
+import { listPreapprovals } from '@/lib/photo/preapprovals'
 import { requireAdmin } from '@/lib/photo/session'
-import { revokeInvite, setDisabled, setRole } from './actions'
+import { removePerson, revokeInvite, setDisabled, setRole } from './actions'
 
 export const metadata: Metadata = {
   title: 'Photo challenge admin',
@@ -28,10 +31,16 @@ const list = 'divide-y divide-slate-200 dark:divide-slate-800/60'
 export default async function AdminPage() {
   const admin = await requireAdmin()
   const members = await db
-    .select({ id: user.id, name: user.name, role: user.role, disabled: user.disabled })
+    .select({ id: user.id, name: user.name, email: user.email, role: user.role, disabled: user.disabled })
     .from(user)
     .orderBy(asc(user.name))
   const invites = await listOpenInvites()
+  const added = await listPreapprovals()
+  // Discord IDs that need no Add button.
+  const known = [
+    ...members.map((member) => discordIdFromEmail(member.email)),
+    ...added.map((person) => person.discordId),
+  ].filter((id) => id !== null)
 
   return (
     <SubpageLayout title="Admin" subtitle="photo challenge">
@@ -41,7 +50,25 @@ export default async function AdminPage() {
         </Link>
 
         <section>
-          <h2 className={heading}>Invites</h2>
+          <h2 className={heading}>Add from Discord</h2>
+          <DiscordSearch known={known} />
+          <ul className={`${list} mt-4`}>
+            {added.map((person) => (
+              <li key={person.discordId} className={row}>
+                <span className={muted}>{person.name}, has not signed in yet</span>
+                <form action={removePerson}>
+                  <input type="hidden" name="id" value={person.discordId} />
+                  <button type="submit" className={secondaryButton}>
+                    Remove
+                  </button>
+                </form>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2 className={heading}>Invite links</h2>
           <CreateInvite />
           <ul className={`${list} mt-4`}>
             {invites.map((invite) => (

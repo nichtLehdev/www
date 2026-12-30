@@ -6,6 +6,7 @@ import { eq } from 'drizzle-orm'
 import { db } from '../../db'
 import * as schema from '../../db/schema'
 import { claimInvite, recordInviteUser } from './invites'
+import { claimPreapproval } from './preapprovals'
 
 // Discord is the only way in. We ask for no email address, but Better Auth
 // needs one per user, so each account gets a placeholder built from its
@@ -64,6 +65,10 @@ export const auth = betterAuth({
         before: async (user) => {
           if (isBootstrapAdmin(user.email)) {
             return { data: { ...user, role: 'admin' } }
+          }
+          const discordId = discordIdFromEmail(user.email)
+          if (discordId && (await claimPreapproval(discordId))) {
+            return { data: { ...user, role: 'member' } }
           }
           const state = await getOAuthState<{ invite?: unknown }>()
           const token = state?.invite

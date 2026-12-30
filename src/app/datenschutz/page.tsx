@@ -16,6 +16,11 @@ export default function DatenschutzPage() {
           then see your IP address.
         </p>
         <p>
+          To add friends, an admin can search the members of our Discord server
+          by name. For each person added, we store their Discord user ID and
+          display name before they first sign in.
+        </p>
+        <p>
           For each sign-in we store a session with its expiry date, your IP
           address and your browser identification, and we count requests per IP
           address to limit abuse.

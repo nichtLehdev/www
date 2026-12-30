@@ -5,7 +5,9 @@ import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
 import { db } from '@/db'
 import { session, user } from '@/db/schema'
+import { getPerson, searchPeople, type DiscordPerson } from '@/lib/photo/discord'
 import * as invites from '@/lib/photo/invites'
+import * as preapprovals from '@/lib/photo/preapprovals'
 import { requireAdmin } from '@/lib/photo/session'
 
 const PATH = '/photo-challenge/admin'
@@ -44,5 +46,33 @@ export async function setDisabled(formData: FormData) {
   const disabled = formData.get('disabled') === 'true'
   await db.update(user).set({ disabled }).where(eq(user.id, id))
   if (disabled) await db.delete(session).where(eq(session.userId, id))
+  revalidatePath(PATH)
+}
+
+export type SearchResult = { people: DiscordPerson[]; error?: string } | null
+
+export async function searchDiscord(_: SearchResult, formData: FormData): Promise<SearchResult> {
+  await requireAdmin()
+  const query = String(formData.get('query') ?? '').trim().slice(0, 32)
+  if (!query) return null
+  try {
+    return { people: await searchPeople(query) }
+  } catch (error) {
+    console.error(error)
+    return { people: [], error: 'Discord search failed. Check the bot token and server ID.' }
+  }
+}
+
+export async function addPerson(formData: FormData) {
+  const admin = await requireAdmin()
+  // Only the ID comes from the browser. The name is looked up again.
+  const person = await getPerson(String(formData.get('id')))
+  if (person) await preapprovals.addPreapproval(person.id, person.name, admin.id)
+  revalidatePath(PATH)
+}
+
+export async function removePerson(formData: FormData) {
+  await requireAdmin()
+  await preapprovals.removePreapproval(String(formData.get('id')))
   revalidatePath(PATH)
 }

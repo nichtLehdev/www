@@ -43,11 +43,11 @@ export default async function PhotoChallengePage({
         <div className="space-y-6">
           {error && (
             <p role="alert" className="text-red-600 dark:text-red-400">
-              Sign-in did not work. You need a valid invite link to join.
+              Sign-in did not work. An admin has to add you or send you an invite link first.
             </p>
           )}
           <p className={muted}>
-            A private monthly photo contest for friends. You need an invite link to join.
+            A private monthly photo contest for friends. Ask an admin to add you or send you an invite link.
           </p>
           <DiscordButton />
         </div>

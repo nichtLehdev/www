@@ -120,3 +120,11 @@ export const invite = pgTable("invite", {
   expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
+
+// People an admin picked from the Discord server. They can sign in without a link.
+export const preapproval = pgTable("preapproval", {
+  discordId: text("discord_id").primaryKey(),
+  name: text("name").notNull(),
+  createdBy: text("created_by").references(() => user.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
