@@ -9,6 +9,7 @@ const SUBPAGES = [
   { href: '/biking', label: 'Biking' },
   { href: '/biking/wm-challenge', label: 'WM Challenge', indent: true },
   { href: '/photography', label: 'Photography' },
+  { href: '/photo-challenge', label: 'Photo challenge', indent: true },
   { href: '/trumpet', label: 'Trumpet' },
 ] as const
 
