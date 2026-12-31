@@ -2,8 +2,8 @@
  * The four chapters of the home page. Each has a photograph that fills the
  * opening screen while the chapter is selected.
  *
- * Only bike photos exist so far, so three chapters borrow one. To give a
- * chapter its own picture, put it in public/ and change `photo` here.
+ * Software and Photography still borrow a bike photo. To give a chapter
+ * its own picture, put it in public/ and change `photo` here.
  */
 export const CHAPTERS = [
   {
@@ -21,11 +21,9 @@ export const CHAPTERS = [
     label: 'Trumpet',
     blurb: 'Ensembles and gear, soon',
     photo: {
-      src: '/biking/tarmac.jpg',
-      alt: 'Sun setting over a field',
-      position: '30% 0%',
-      // A close crop of the sky, so it does not read as the Biking photo.
-      zoom: 2.4,
+      src: '/trumpet/altar.jpg',
+      alt: 'Brass instruments on a church altar beside an open Bible and flowers',
+      position: '50% 60%',
     },
   },
   {

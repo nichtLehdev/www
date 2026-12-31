@@ -10,7 +10,6 @@ import { CHAPTERS, LEGAL_LINKS, type ChapterId } from '@/lib/chapters'
 export default function HomeStage() {
   const [selected, setSelected] = useState<ChapterId>('biking')
   const { photo } = CHAPTERS.find((c) => c.id === selected)!
-  const zoom = 'zoom' in photo ? photo.zoom : 1
 
   return (
     <div className="on-photo relative isolate flex min-h-svh flex-col overflow-hidden bg-ground text-ink">
@@ -21,10 +20,10 @@ export default function HomeStage() {
           alt={photo.alt}
           fill
           priority={selected === 'biking'}
-          sizes={zoom > 1 ? '250vw' : '(max-width: 767px) 180vw, 100vw'}
+          sizes="(max-width: 767px) 180vw, 100vw"
           quality={85}
           className="animate-settle object-cover"
-          style={{ objectPosition: photo.position, scale: zoom, transformOrigin: '30% 0%' }}
+          style={{ objectPosition: photo.position }}
         />
         <div
           aria-hidden
@@ -51,7 +50,7 @@ export default function HomeStage() {
           <h1 className="text-[6.5rem] font-medium leading-[0.8] tracking-[-0.035em] md:text-[clamp(8rem,13vw,13rem)]">
             Lars
           </h1>
-          <p className="max-w-md text-lg leading-snug md:pb-2 md:text-2xl">
+          <p className="max-w-md text-lg leading-snug md:pb-2 md:text-2xl [text-shadow:0_1px_10px_rgb(0_0_0/0.9)]">
             Software engineer from Germany. Also a trumpet player, a road cyclist and someone with a camera.
           </p>
         </div>
