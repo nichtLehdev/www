@@ -1,11 +1,11 @@
 import SubpageLayout from "@/components/SubpageLayout";
 
-const heading = "text-xl font-semibold text-slate-900 dark:text-white";
+const heading = "text-xl font-semibold text-ink ";
 
 export default function DatenschutzPage() {
   return (
     <SubpageLayout title="Datenschutz">
-      <div className="space-y-4 text-slate-600 dark:text-slate-400 leading-relaxed">
+      <div className="space-y-4 text-soft leading-relaxed">
         <h2 className={heading}>Photo challenge accounts</h2>
         <p>
           The photo challenge is a private, invite-only contest. You sign in with

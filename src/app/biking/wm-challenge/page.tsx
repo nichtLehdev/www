@@ -21,27 +21,11 @@ function matchKm(m: Match, walkConversion: boolean): number {
   return parseInt(`${m.homeScore}${m.awayScore}`, 10)
 }
 
-const STATUS_CONFIG: Record<Spieltag['status'], { label: string; banner: string; badge: string }> = {
-  done: {
-    label: 'Done',
-    banner: 'bg-emerald-500 dark:bg-emerald-500',
-    badge: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400',
-  },
-  partial: {
-    label: 'Partial',
-    banner: 'bg-amber-500 dark:bg-amber-500',
-    badge: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
-  },
-  banked: {
-    label: 'Not completed',
-    banner: 'bg-red-500 dark:bg-red-500',
-    badge: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400',
-  },
-  pending: {
-    label: 'Pending',
-    banner: 'bg-blue-500 dark:bg-blue-500',
-    badge: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400',
-  },
+const STATUS_CONFIG: Record<Spieltag['status'], { label: string; color: string }> = {
+  done: { label: 'Done', color: 'text-ok' },
+  partial: { label: 'Partial', color: 'text-warn' },
+  banked: { label: 'Not completed', color: 'text-danger' },
+  pending: { label: 'Pending', color: 'text-soft' },
 }
 
 export default function WmChallengePage() {
@@ -51,33 +35,33 @@ export default function WmChallengePage() {
       subtitle="One World Cup. 34 match days. Every km counts."
     >
       {/* Stats overview */}
-      <div className="mb-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <StatCard label="Covered" value={`~${Math.round(totalCovered)} km`} />
-        <StatCard label="Not completed" value={`${Math.round(totalTarget - totalCovered)} km`} />
-        <StatCard label="Days done" value={`${daysCompleted} / ${spieltage.length}`} />
-        <StatCard label="Strava PRs" value={String(totalPRs)} />
-      </div>
+      <dl className="mb-12 flex flex-wrap gap-x-8 gap-y-2 border-y border-line py-4">
+        <Stat label="Covered" value={`~${Math.round(totalCovered)} km`} />
+        <Stat label="Not completed" value={`${Math.round(totalTarget - totalCovered)} km`} />
+        <Stat label="Days done" value={`${daysCompleted} / ${spieltage.length}`} />
+        <Stat label="Strava PRs" value={String(totalPRs)} />
+      </dl>
 
       {/* Progress bar */}
       <div className="mb-12">
         <div className="mb-2 flex items-baseline justify-between text-sm">
-          <span className="text-slate-600 dark:text-slate-400">
+          <span className="text-soft">
             {Math.round(totalCovered)} / {Math.round(totalTarget)} km target
           </span>
-          <span className="font-mono text-slate-500">
+          <span className="text-soft">
             {Math.round((totalCovered / totalTarget) * 100)}%
           </span>
         </div>
-        <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700/60">
+        <div className="h-2.5 w-full overflow-hidden rounded-full bg-panel">
           <div
-            className="h-full rounded-full bg-emerald-500 dark:bg-emerald-400 transition-all"
+            className="h-full rounded-full bg-ink transition-all"
             style={{ width: `${Math.min((totalCovered / totalTarget) * 100, 100)}%` }}
           />
         </div>
       </div>
 
       {/* Closing note */}
-      <p className="mb-12 text-slate-600 dark:text-slate-400 leading-relaxed">
+      <p className="mb-12 text-soft leading-relaxed">
         That&apos;s a wrap. The World Cup ended on July 19 with Spain beating
         Argentina 1-0 after extra time. I covered {Math.round(totalCovered)} of{' '}
         {Math.round(totalTarget)} km, which leaves{' '}
@@ -85,11 +69,11 @@ export default function WmChallengePage() {
       </p>
 
       {/* Rules summary */}
-      <details className="mb-12 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/40">
-        <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-slate-700 dark:text-slate-300 select-none">
+      <details className="mb-12 border-y border-line">
+        <summary className="cursor-pointer py-3 text-sm font-medium text-soft select-none">
           How it works
         </summary>
-        <div className="border-t border-slate-200 dark:border-slate-700/80 px-4 py-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed space-y-2">
+        <div className="border-t border-line py-3 text-sm text-soft leading-relaxed space-y-2">
           <p>
             Each day&apos;s km target comes from the previous day&apos;s World Cup scores.
             Scores are concatenated as digits: <strong>1:0</strong> = 10 km, <strong>7:1</strong> = 71 km.
@@ -105,10 +89,10 @@ export default function WmChallengePage() {
 
       {/* Spieltag log */}
       <section>
-        <h2 className="mb-6 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
+        <h2 className="mb-6 text-3xl font-semibold">
           Spieltag Log
         </h2>
-        <ul className="space-y-6">
+        <ul className="space-y-10">
           {spieltage.flatMap((day) => [
             <SpieltagCard key={day.id} day={day} />,
             ...restDays
@@ -121,15 +105,11 @@ export default function WmChallengePage() {
   )
 }
 
-function StatCard({ label, value }: { label: string; value: string }) {
+function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/40 p-4">
-      <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-500">
-        {label}
-      </p>
-      <p className="mt-1 text-xl font-semibold text-slate-900 dark:text-white">
-        {value}
-      </p>
+    <div className="flex items-baseline gap-2">
+      <dd className="text-xl font-semibold tabular-nums">{value}</dd>
+      <dt className="text-soft">{label}</dt>
     </div>
   )
 }
@@ -139,78 +119,74 @@ function SpieltagCard({ day }: { day: Spieltag }) {
   const totalMatchKm = day.matches.reduce((s, m) => s + matchKm(m, day.isWalkConversion), 0)
 
   return (
-    <li className="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/40">
+    <li className="border-t border-line pt-2">
       {/* Status banner */}
-      <div className={`flex items-center gap-3 px-4 py-2 ${config.banner}`}>
-        <span className={`rounded-full px-2 py-0.5 text-xs font-bold uppercase tracking-wider ${config.badge}`}>
-          {config.label}
-        </span>
-        <span className="font-semibold text-white text-sm">
-          Spieltag {day.id}
-        </span>
-        <span className="font-mono text-xs text-white/70">
+      <div className="flex flex-wrap items-baseline gap-x-3 py-3">
+        <span className="text-lg font-semibold">Spieltag {day.id}</span>
+        <span className={`text-sm font-semibold ${config.color}`}>{config.label}</span>
+        <span className="ml-auto text-sm tabular-nums text-soft">
           {day.date}
         </span>
       </div>
 
       {/* Km summary bar */}
-      <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-700/80 px-4 py-3">
+      <div className="flex items-center justify-between border-b border-line py-3">
         <div className="flex items-baseline gap-2">
-          <span className="text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
+          <span className="text-2xl font-bold tabular-nums text-ink">
             {day.covered}
           </span>
-          <span className="text-sm text-slate-500">/</span>
-          <span className="text-lg font-semibold tabular-nums text-slate-500 dark:text-slate-400">
+          <span className="text-sm text-soft">/</span>
+          <span className="text-lg font-semibold tabular-nums text-soft">
             {day.target} km
           </span>
           {day.status === 'partial' && (
-            <span className="ml-2 rounded-full bg-amber-100 dark:bg-amber-900/30 px-2 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-400">
+            <span className="ml-2 text-sm text-warn">
               {Math.round(day.target - day.covered)} km short
             </span>
           )}
         </div>
-        <span className="text-xl">
-          {day.type === 'bike' ? '🚴' : '🚶'}
+        <span className="text-sm text-soft">
+          {day.type === 'bike' ? 'Ride' : 'Walk'}
         </span>
       </div>
 
       {/* Scoreboard */}
-      <div className="border-b border-slate-200 dark:border-slate-700/80">
-        <div className="divide-y divide-slate-100 dark:divide-slate-700/40">
+      <div className="border-b border-line">
+        <div className="divide-y divide-line">
           {day.matches.map((m, i) => {
             const km = matchKm(m, day.isWalkConversion)
             return (
-              <div key={i} className="grid grid-cols-[1fr_auto_1fr_auto] items-center gap-x-2 px-4 py-2">
+              <div key={i} className="grid grid-cols-[1fr_auto_1fr_auto] items-center gap-x-2 py-2">
                 <div className="flex items-center gap-2 justify-end text-sm">
-                  <span className="text-slate-700 dark:text-slate-300 truncate text-right">
+                  <span className="text-soft truncate text-right">
                     {m.homeTeam}
                   </span>
                   <span className="text-base">{m.homeFlag}</span>
                 </div>
                 <div className="flex items-center gap-1 px-2">
-                  <span className="w-6 text-center font-mono text-base font-bold tabular-nums text-slate-900 dark:text-white">
+                  <span className="w-6 text-center text-base font-bold tabular-nums text-ink">
                     {m.homeScore}
                   </span>
-                  <span className="text-slate-400 dark:text-slate-500 text-xs font-medium">-</span>
-                  <span className="w-6 text-center font-mono text-base font-bold tabular-nums text-slate-900 dark:text-white">
+                  <span className="text-soft text-xs font-medium">-</span>
+                  <span className="w-6 text-center text-base font-bold tabular-nums text-ink">
                     {m.awayScore}
                   </span>
                 </div>
                 <div className="flex items-center gap-2 text-sm">
                   <span className="text-base">{m.awayFlag}</span>
-                  <span className="text-slate-700 dark:text-slate-300 truncate">
+                  <span className="text-soft truncate">
                     {m.awayTeam}
                   </span>
                 </div>
-                <span className="font-mono text-xs text-slate-400 dark:text-slate-500 w-12 text-right tabular-nums">
+                <span className="text-xs text-soft w-12 text-right tabular-nums">
                   {day.isWalkConversion ? km.toFixed(1) : km} km
                 </span>
               </div>
             )
           })}
         </div>
-        <div className="flex justify-end border-t border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/60 px-4 py-1.5">
-          <span className="font-mono text-xs font-medium text-slate-600 dark:text-slate-400 tabular-nums">
+        <div className="flex justify-end border-t border-line py-1.5">
+          <span className="text-xs font-medium text-soft tabular-nums">
             = {day.isWalkConversion ? totalMatchKm.toFixed(1) : totalMatchKm} km
           </span>
         </div>
@@ -218,7 +194,7 @@ function SpieltagCard({ day }: { day: Spieltag }) {
 
       {/* Strava activities */}
       {day.strava.length > 0 && (
-        <div className="space-y-2 px-4 py-3">
+        <div className="space-y-2 py-3">
           {day.strava.map((a, i) => (
             <StravaCard key={i} activity={a} />
           ))}
@@ -227,8 +203,8 @@ function SpieltagCard({ day }: { day: Spieltag }) {
 
       {/* Note */}
       {day.note && (
-        <div className="border-t border-slate-100 dark:border-slate-700/40 px-4 py-2.5">
-          <p className="text-xs text-slate-500 dark:text-slate-500 italic">
+        <div className="border-t border-line py-2.5">
+          <p className="text-xs text-soft italic">
             {day.note}
           </p>
         </div>
@@ -239,23 +215,21 @@ function SpieltagCard({ day }: { day: Spieltag }) {
 
 function RestDayCard({ day }: { day: RestDay }) {
   return (
-    <li className="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/40">
-      <div className="flex items-center gap-3 px-4 py-2 bg-slate-500">
-        <span className="font-semibold text-white text-sm">
-          Rest Day {day.number}
-        </span>
-        <span className="font-mono text-xs text-white/70">
+    <li className="border-t border-line pt-2">
+      <div className="flex items-baseline gap-3 py-3">
+        <span className="text-lg font-semibold">Rest Day {day.number}</span>
+        <span className="ml-auto text-sm tabular-nums text-soft">
           {day.date}
         </span>
       </div>
-      <div className="space-y-2 px-4 py-3">
+      <div className="space-y-2 py-3">
         {day.strava.map((a, i) => (
           <StravaCard key={i} activity={a} />
         ))}
       </div>
       {day.note && (
-        <div className="border-t border-slate-100 dark:border-slate-700/40 px-4 py-2.5">
-          <p className="text-xs text-slate-500 dark:text-slate-500 italic">
+        <div className="border-t border-line py-2.5">
+          <p className="text-xs text-soft italic">
             {day.note}
           </p>
         </div>
@@ -271,27 +245,27 @@ function StravaCard({ activity: a }: { activity: StravaActivity }) {
     : {}
 
   return (
-    <div className="flex items-start gap-3 rounded-md bg-slate-50 dark:bg-slate-800/60 px-3 py-2.5">
-      <StravaIcon className="mt-0.5 h-4 w-4 shrink-0 text-orange-500" />
+    <div className="flex items-start gap-3 py-1">
+      <StravaIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#fc4c02]" />
       <div className="min-w-0 flex-1">
         <Title
           {...titleProps}
           className={`text-sm font-medium ${
             a.url
-              ? 'text-orange-600 dark:text-orange-400 hover:underline'
-              : 'text-slate-800 dark:text-slate-200'
+              ? 'text-accent hover:underline'
+              : 'text-ink'
           }`}
         >
           {a.title}
         </Title>
         {a.note && (
-          <span className="ml-2 text-xs text-slate-500 dark:text-slate-500">
+          <span className="ml-2 text-xs text-soft">
             {a.note}
           </span>
         )}
         <div className="mt-1.5 flex flex-wrap gap-2">
           <StatPill label={`${a.km} km`} />
-          {a.elevation != null && <StatPill label={`${a.elevation}m`} icon="↑" />}
+          {a.elevation != null && <StatPill label={`${a.elevation} m climbed`} />}
           {a.kcal != null && <StatPill label={`${a.kcal} kcal`} />}
           {a.prs != null && a.prs > 0 && <StatPill label={`${a.prs} PRs`} highlight />}
         </div>
@@ -300,16 +274,15 @@ function StravaCard({ activity: a }: { activity: StravaActivity }) {
   )
 }
 
-function StatPill({ label, icon, highlight }: { label: string; icon?: string; highlight?: boolean }) {
+function StatPill({ label, highlight }: { label: string; highlight?: boolean }) {
   return (
     <span
-      className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 font-mono text-xs tabular-nums ${
+      className={`inline-flex items-center gap-0.5 text-sm tabular-nums ${
         highlight
-          ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 font-medium'
-          : 'bg-slate-200/70 text-slate-600 dark:bg-slate-700/60 dark:text-slate-400'
+          ? 'text-ink font-semibold'
+          : 'text-soft'
       }`}
     >
-      {icon && <span>{icon}</span>}
       {label}
     </span>
   )

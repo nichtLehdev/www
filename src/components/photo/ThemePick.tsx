@@ -5,8 +5,8 @@ import { button, muted } from './styles'
 
 export default function ThemePick({ month, theme, used }: { month: string; theme: string; used: string[] }) {
   return (
-    <section className="space-y-3 rounded-xl border border-amber-400/60 p-5">
-      <h2 className="text-xl font-semibold text-slate-900 dark:text-white">You won. Pick a theme</h2>
+    <section className="space-y-3 rounded-sm border border-accent p-5">
+      <h2 className="text-xl font-semibold text-ink">You won. Pick a theme</h2>
       <p className={muted}>
         Choose the theme for {monthName(month)}. You can change it until that month starts.
       </p>

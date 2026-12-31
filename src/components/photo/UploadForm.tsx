@@ -64,7 +64,7 @@ export default function UploadForm({ month, replacing }: { month: string; replac
         </span>
       </div>
       {error && (
-        <p role="alert" className="text-red-600 dark:text-red-400">
+        <p role="alert" className="text-danger">
           {error}
         </p>
       )}

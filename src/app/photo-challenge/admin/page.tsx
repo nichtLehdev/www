@@ -38,9 +38,9 @@ const fields = (month: string, theme: string, times: ReturnType<typeof defaultDe
   voteCloses: toBerlinInput(times.voteCloses),
 })
 
-const heading = 'mb-4 text-xl font-semibold text-slate-900 dark:text-white'
+const heading = 'mb-4 text-xl font-semibold text-ink '
 const row = 'flex flex-wrap items-center justify-between gap-3 py-3'
-const list = 'divide-y divide-slate-200 dark:divide-slate-800/60'
+const list = 'divide-y divide-line '
 
 export default async function AdminPage() {
   const admin = await requireAdmin()

@@ -61,11 +61,11 @@ export default function Ballot({
                 width={photo.width}
                 height={photo.height}
                 loading={i < 2 ? 'eager' : 'lazy'}
-                className="mx-auto h-auto max-h-[75vh] w-auto max-w-full rounded-lg"
+                className="mx-auto h-auto max-h-[75vh] w-auto max-w-full rounded-sm"
               />
             </a>
             <div className="flex flex-wrap items-center gap-3">
-              <span className="font-mono text-sm text-slate-500 dark:text-slate-400">#{i + 1}</span>
+              <span className="text-sm tabular-nums text-soft">#{i + 1}</span>
               {photo.own ? (
                 <span className={`text-sm ${muted}`}>Your photo</span>
               ) : (
@@ -77,7 +77,7 @@ export default function Ballot({
                     onClick={() => pick(points, photo.id)}
                     // Faded when another photo holds these points. A tap moves them here.
                     title={picks[points] && picks[points] !== photo.id ? 'Move these points here' : undefined}
-                    className={`rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-600 aria-pressed:border-slate-900 aria-pressed:bg-slate-900 aria-pressed:text-white dark:border-slate-700 dark:text-slate-300 dark:aria-pressed:border-white dark:aria-pressed:bg-white dark:aria-pressed:text-slate-900 ${
+                    className={`rounded-sm border border-line px-3 py-1.5 text-sm text-soft aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-ground      ${
                       picks[points] && picks[points] !== photo.id ? 'opacity-35' : ''
                     }`}
                   >
@@ -85,7 +85,7 @@ export default function Ballot({
                   </button>
                 ))
               )}
-              <span className="ml-auto text-xs text-slate-500">
+              <span className="ml-auto text-xs text-soft">
                 {[photo.takenOnPhone && 'phone', photo.edited && 'edited'].filter(Boolean).join(', ')}
               </span>
             </div>
@@ -94,7 +94,7 @@ export default function Ballot({
       </ul>
 
       {ranks.length > 0 && (
-        <div className="sticky bottom-4 flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-lg dark:border-slate-800 dark:bg-slate-900">
+        <div className="sticky bottom-4 flex flex-wrap items-center gap-3 rounded-sm border border-line bg-panel p-3 shadow-lg">
           <button type="button" onClick={save} disabled={!complete || pending} className={`${button} disabled:opacity-40`}>
             {pending ? 'Saving…' : 'Save vote'}
           </button>

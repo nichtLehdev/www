@@ -3,44 +3,117 @@
 /* Class-based dark mode (toggle adds .dark to html) */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Daylight: the same field at noon. */
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --ground: #f4f6f0;
+  --panel: #e8ece0;
+  --ink: #141b10;
+  --soft: #48533f;
+  --line: rgb(20 27 16 / 0.18);
+  --accent: #855600;
+  --danger: #a3231b;
+  --ok: #2f6b24;
+  --warn: #855600;
+  color-scheme: light;
 }
 
+/* Evening: the field after the sun has set. */
 .dark {
-  --background: #0f172a;
-  --foreground: #f1f5f9;
+  --ground: #0d120b;
+  --panel: #171e13;
+  --ink: #fff8ea;
+  --soft: #c3c4ae;
+  --line: rgb(255 248 234 / 0.18);
+  --accent: #ffc34d;
+  --danger: #ff8f7e;
+  --ok: #a3d977;
+  --warn: #ffc34d;
+  color-scheme: dark;
+}
+
+/* Text set on a photograph is always the evening palette. */
+.on-photo {
+  --ground: #0d120b;
+  --panel: #171e13;
+  --ink: #fff8ea;
+  --soft: #e4e2cd;
+  --line: rgb(255 248 234 / 0.45);
+  --accent: #ffc34d;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ground: var(--ground);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --font-sans: var(--font-familjen), system-ui, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
   scroll-behavior: smooth;
+  scrollbar-color: var(--line) var(--ground);
+  accent-color: var(--accent);
+  caret-color: var(--accent);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-familjen), system-ui, sans-serif;
 }
 
-@keyframes hero-in {
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+::selection {
+  background: #ffc34d;
+  color: #0d120b;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The one authored moment: the photograph settles, the horizon rule draws. */
+@keyframes settle {
   from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    opacity: 0.35;
+    transform: scale(1.06);
   }
 }
 
-.animate-hero-in {
-  animation: hero-in 0.6s ease-out forwards;
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-settle {
+    animation: settle 1.6s var(--ease-out-expo);
+  }
+  .animate-draw {
+    transform-origin: left;
+    animation: draw 1.1s 0.3s var(--ease-out-expo) backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

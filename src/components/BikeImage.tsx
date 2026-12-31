@@ -18,7 +18,7 @@ export default function BikeImage({
   if (error) {
     return (
       <div
-        className={`flex items-center justify-center bg-slate-200 dark:bg-slate-800/80 text-slate-500 ${className ?? ''}`}
+        className={`flex items-center justify-center bg-panel text-soft ${className ?? ''}`}
         aria-hidden
       >
         <span className="text-sm">Add photo to public/biking/{src}</span>
@@ -34,7 +34,7 @@ export default function BikeImage({
         fill
         className="object-cover"
         onError={() => setError(true)}
-        sizes="(max-width: 672px) 100vw, 672px"
+        sizes="100vw"
         quality={85}
       />
     </div>

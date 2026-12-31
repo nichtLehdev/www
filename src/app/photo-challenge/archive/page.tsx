@@ -22,7 +22,7 @@ export default async function ArchivePage() {
           Back
         </Link>
         {months.length === 0 && <p className={muted}>No month has finished yet.</p>}
-        <ul className="divide-y divide-slate-200 dark:divide-slate-800/60">
+        <ul className="divide-y divide-line">
           {months.map((m) => (
             <li key={m.month}>
               <Link href={`/photo-challenge/results/${m.month}`} className="flex items-center gap-4 py-3">
@@ -31,12 +31,12 @@ export default async function ArchivePage() {
                   <img
                     src={`/photo-challenge/image/${m.winners[0].id}/thumb`}
                     alt=""
-                    className="h-16 w-16 rounded-lg object-cover"
+                    className="h-16 w-16 rounded-sm object-cover"
                   />
                 )}
                 <span>
-                  <span className="block font-mono text-sm text-slate-500">{monthName(m.month)}</span>
-                  <span className="block text-slate-900 dark:text-white">{m.theme}</span>
+                  <span className="block text-sm text-soft">{monthName(m.month)}</span>
+                  <span className="block text-ink">{m.theme}</span>
                   <span className={`block text-sm ${muted}`}>
                     {m.winners.length ? m.winners.map((w) => w.name).join(' and ') : 'No winner'}
                   </span>

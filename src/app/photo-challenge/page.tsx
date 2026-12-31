@@ -86,7 +86,7 @@ export default async function PhotoChallengePage({
       ) : (
         <div className="space-y-6">
           {error && (
-            <p role="alert" className="text-red-600 dark:text-red-400">
+            <p role="alert" className="text-danger">
               Sign-in did not work. An admin has to add you or send you an invite link first.
             </p>
           )}

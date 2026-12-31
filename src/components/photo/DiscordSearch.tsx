@@ -85,7 +85,7 @@ export default function DiscordSearch({ known }: { known: string[] }) {
           <ul
             id="discord-people"
             role="listbox"
-            className="absolute z-10 mt-1 max-h-72 w-full overflow-y-auto rounded-lg border border-slate-300 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-900"
+            className="absolute z-10 mt-1 max-h-72 w-full overflow-y-auto rounded-sm border border-line bg-panel py-1 shadow-lg"
           >
             {matches.length === 0 && <li className={`px-3 py-2 text-sm ${muted}`}>Nobody found.</li>}
             {matches.map((person, i) => (
@@ -100,18 +100,18 @@ export default function DiscordSearch({ known }: { known: string[] }) {
                 onMouseEnter={() => setActive(i)}
                 onClick={() => add(person)}
                 className={`flex cursor-pointer items-center gap-3 px-3 py-2 ${
-                  i === active ? 'bg-slate-100 dark:bg-slate-800' : ''
+                  i === active ? 'bg-panel ' : ''
                 }`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- tiny remote avatar */}
                 <img src={person.avatar} alt="" width={32} height={32} className="h-8 w-8 rounded-full" />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm text-slate-900 dark:text-white">{person.name}</span>
-                  <span className="block truncate font-mono text-xs text-slate-500 dark:text-slate-400">
+                  <span className="block truncate text-sm text-ink">{person.name}</span>
+                  <span className="block truncate text-xs text-soft">
                     @{person.username}
                   </span>
                 </span>
-                {known.includes(person.id) && <span className="text-xs text-slate-500">Added</span>}
+                {known.includes(person.id) && <span className="text-xs text-soft">Added</span>}
               </li>
             ))}
           </ul>
@@ -120,7 +120,7 @@ export default function DiscordSearch({ known }: { known: string[] }) {
       {loading && <p className={muted}>Loading members…</p>}
       {adding && <p className={muted}>Adding…</p>}
       {error && (
-        <p role="alert" className="text-red-600 dark:text-red-400">
+        <p role="alert" className="text-danger">
           {error}
         </p>
       )}

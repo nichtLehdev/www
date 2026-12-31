@@ -23,8 +23,8 @@ export default async function LeaderboardPage() {
         {rows.length === 0 ? (
           <p className={muted}>No month has finished yet.</p>
         ) : (
-          <table className="w-full text-left text-slate-700 dark:text-slate-300">
-            <thead className="text-sm text-slate-500">
+          <table className="w-full text-left text-soft">
+            <thead className="text-sm text-soft">
               <tr>
                 <th className="py-2 font-normal">Place</th>
                 <th className="py-2 font-normal">Name</th>
@@ -33,7 +33,7 @@ export default async function LeaderboardPage() {
                 <th className="py-2 text-right font-normal">Months</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
+            <tbody className="divide-y divide-line">
               {rows.map((row) => (
                 <tr key={row.userId}>
                   <td className="py-2">{row.place}.</td>

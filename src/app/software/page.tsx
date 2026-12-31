@@ -11,14 +11,14 @@ export default function SoftwarePage() {
       subtitle="Projects, tech stack, and what I build with."
     >
       <section className="mb-16">
-        <h2 className="mb-6 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
+        <h2 className="mb-6 text-3xl font-semibold">
           Projects
         </h2>
         <ProjectList projects={projects} />
       </section>
 
       <section>
-        <h2 className="mb-6 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
+        <h2 className="mb-6 text-3xl font-semibold">
           Tech stack
         </h2>
         <TechStack categories={techStack} />

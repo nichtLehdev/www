@@ -12,10 +12,10 @@ export default function MonthCard({ month, own, voted }: { month: Month; own: Ow
   const phase = phaseOf(month)
 
   return (
-    <section className="space-y-4 rounded-xl border border-slate-200 p-5 dark:border-slate-800">
+    <section className="space-y-4 rounded-sm border border-line p-5">
       <header>
-        <p className="font-mono text-sm text-slate-500 dark:text-slate-400">{monthName(month.month)}</p>
-        <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">{month.theme}</h2>
+        <h2 className="text-2xl font-semibold text-ink">{month.theme}</h2>
+        <p className="text-sm text-soft">{monthName(month.month)}</p>
       </header>
       <p className={muted}>
         {phase === 'upcoming' && `Submissions open on ${formatDeadline(month.submitOpens)}.`}
@@ -35,7 +35,7 @@ export default function MonthCard({ month, own, voted }: { month: Month; own: Ow
       {own && (
         <a href={`/photo-challenge/image/${own.id}/web`} target="_blank" className="block">
           {/* eslint-disable-next-line @next/next/no-img-element -- private image behind a session check */}
-          <img src={`/photo-challenge/image/${own.id}/thumb`} alt="Your photo" className="max-h-80 rounded-lg" />
+          <img src={`/photo-challenge/image/${own.id}/thumb`} alt="Your photo" className="max-h-80 rounded-sm" />
         </a>
       )}
 

@@ -28,12 +28,12 @@ export default async function ResultsPage({ params }: { params: Promise<{ month:
           {result.ranking.map((entry) => (
             <li key={entry.id} className="space-y-2">
               <p className="flex flex-wrap items-baseline gap-3">
-                <span className="text-2xl font-semibold text-slate-900 dark:text-white">{entry.place}.</span>
-                <span className="text-lg text-slate-900 dark:text-white">{entry.name}</span>
+                <span className="text-2xl font-semibold text-ink">{entry.place}.</span>
+                <span className="text-lg text-ink">{entry.name}</span>
                 <span className={muted}>
                   {entry.points} {entry.points === 1 ? 'point' : 'points'}
                 </span>
-                <span className="ml-auto text-xs text-slate-500">
+                <span className="ml-auto text-xs text-soft">
                   {[entry.takenOnPhone && 'phone', entry.edited && 'edited'].filter(Boolean).join(', ')}
                 </span>
               </p>
@@ -45,7 +45,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ month:
                   width={entry.width}
                   height={entry.height}
                   loading={entry.place === 1 ? 'eager' : 'lazy'}
-                  className="mx-auto h-auto max-h-[75vh] w-auto max-w-full rounded-lg"
+                  className="mx-auto h-auto max-h-[75vh] w-auto max-w-full rounded-sm"
                 />
               </a>
             </li>

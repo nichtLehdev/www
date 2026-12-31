@@ -5,32 +5,26 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
     <ul className="space-y-10">
       {projects.map((project) => (
         <li key={project.id} className="relative">
-          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h2 className="text-xl font-semibold tracking-tight text-ink">
+            {project.title}
+          </h2>
+          <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
             {project.period && (
-              <span className="font-mono text-sm text-slate-500 dark:text-slate-500">
+              <span className="text-base tabular-nums text-soft">
                 {project.period}
               </span>
             )}
             {project.tag && (
-              <span className="text-sm text-slate-500 dark:text-slate-500">{project.tag}</span>
+              <span className="text-sm text-soft">{project.tag}</span>
             )}
           </div>
-          <h2 className="mt-1.5 text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
-            {project.title}
-          </h2>
-          <p className="mt-3 text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p className="mt-3 text-soft leading-relaxed">
             {project.description}
           </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {project.tech.map((t) => (
-              <span
-                key={t}
-                className="rounded-md bg-slate-200 dark:bg-slate-800/80 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-300"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
+          <p className="mt-3 text-base">
+            <span className="text-soft">Built with </span>
+            {project.tech.join(', ')}
+          </p>
           {(project.href || project.repo) && (
             <div className="mt-4 flex flex-wrap gap-4">
               {project.href && (
@@ -38,9 +32,9 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
                   href={project.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-slate-600 dark:text-slate-400 underline decoration-slate-400 dark:decoration-slate-500 underline-offset-2 hover:text-slate-900 dark:hover:text-white hover:decoration-slate-600 dark:hover:decoration-slate-400 transition-colors"
+                  className="text-sm text-soft underline decoration-line underline-offset-2 hover:text-ink hover:decoration-line transition-colors"
                 >
-                  Live →
+                  Live site
                 </a>
               )}
               {project.repo && (
@@ -48,9 +42,9 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
                   href={project.repo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-slate-600 dark:text-slate-400 underline decoration-slate-400 dark:decoration-slate-500 underline-offset-2 hover:text-slate-900 dark:hover:text-white hover:decoration-slate-600 dark:hover:decoration-slate-400 transition-colors"
+                  className="text-sm text-soft underline decoration-line underline-offset-2 hover:text-ink hover:decoration-line transition-colors"
                 >
-                  Repo →
+                  Repository
                 </a>
               )}
             </div>
