@@ -1,14 +1,16 @@
-'use client'
-
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
 import ThemeToggle from './ThemeToggle'
 import { CHAPTERS, LEGAL_LINKS, type ChapterId } from '@/lib/chapters'
 
 /** The opening screen: the selected chapter's photograph above the horizon rule. */
-export default function HomeStage() {
-  const [selected, setSelected] = useState<ChapterId>('biking')
+export default function HomeStage({
+  selected,
+  onSelect,
+}: {
+  selected: ChapterId
+  onSelect: (id: ChapterId) => void
+}) {
   const { photo } = CHAPTERS.find((c) => c.id === selected)!
 
   return (
@@ -69,7 +71,7 @@ export default function HomeStage() {
                   <button
                     type="button"
                     aria-pressed={shown}
-                    onClick={() => setSelected(id)}
+                    onClick={() => onSelect(id)}
                     className="group block w-full cursor-pointer pt-4 pr-3 text-left md:pt-5"
                   >
                     <span

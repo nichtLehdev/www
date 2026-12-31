@@ -1,6 +1,5 @@
-import ChapterBar from '@/components/ChapterBar'
+import Chapters from '@/components/Chapters'
 import Footer from '@/components/Footer'
-import HomeStage from '@/components/HomeStage'
 import Biking from '@/components/sections/Biking'
 import Photography from '@/components/sections/Photography'
 import Software from '@/components/sections/Software'
@@ -8,16 +7,14 @@ import Trumpet from '@/components/sections/Trumpet'
 
 export default function Home() {
   return (
-    <>
-      <HomeStage />
-      <main>
-        <ChapterBar />
-        <Software />
-        <Trumpet />
-        <Biking />
-        <Photography />
-      </main>
-      <Footer />
-    </>
+    <Chapters
+      sections={{
+        software: <Software />,
+        trumpet: <Trumpet />,
+        biking: <Biking />,
+        photography: <Photography />,
+      }}
+      footer={<Footer />}
+    />
   )
 }
