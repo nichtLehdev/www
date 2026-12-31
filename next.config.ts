@@ -7,6 +7,16 @@ const nextConfig: NextConfig = {
   images: {
     qualities: [85],
   },
+  // These pages are now sections of the home page.
+  async redirects() {
+    return [
+      ['/software', 'software'],
+      ['/career', 'software'],
+      ['/trumpet', 'trumpet'],
+      ['/biking', 'biking'],
+      ['/photography', 'photography'],
+    ].map(([source, id]) => ({ source, destination: `/#${id}`, permanent: false }))
+  },
 }
 
 export default nextConfig

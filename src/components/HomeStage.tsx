@@ -4,32 +4,27 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import ThemeToggle from './ThemeToggle'
-import { CHAPTERS, LEGAL_LINKS } from '@/lib/chapters'
+import { CHAPTERS, LEGAL_LINKS, type ChapterId } from '@/lib/chapters'
 
-const PHOTOS = [
-  { src: '/biking/tarmac.jpg', name: 'S-Works Tarmac SL8', position: '42% 45%' },
-  { src: '/biking/endurace.jpg', name: 'Canyon Endurace CF 7', position: '50% 58%' },
-  { src: '/biking/cube.jpg', name: 'Cube Attention SL', position: '45% 50%' },
-]
-
-/** The home page: one of the ride photos, with the chapters on the horizon rule. */
+/** The opening screen: the selected chapter's photograph above the horizon rule. */
 export default function HomeStage() {
-  const [current, setCurrent] = useState(0)
-  const photo = PHOTOS[current]
+  const [selected, setSelected] = useState<ChapterId>('biking')
+  const { photo } = CHAPTERS.find((c) => c.id === selected)!
+  const zoom = 'zoom' in photo ? photo.zoom : 1
 
   return (
     <div className="on-photo relative isolate flex min-h-svh flex-col overflow-hidden bg-ground text-ink">
-      <div className="absolute inset-x-0 top-0 h-[58svh] overflow-hidden md:inset-0 md:h-auto">
+      <div className="absolute inset-x-0 top-0 h-[52svh] overflow-hidden md:inset-0 md:h-auto">
         <Image
-          key={photo.src}
+          key={selected}
           src={photo.src}
-          alt={`${photo.name} parked at the roadside`}
+          alt={photo.alt}
           fill
-          priority={current === 0}
-          sizes="(max-width: 767px) 180vw, 100vw"
+          priority={selected === 'biking'}
+          sizes={zoom > 1 ? '250vw' : '(max-width: 767px) 180vw, 100vw'}
           quality={85}
           className="animate-settle object-cover"
-          style={{ objectPosition: photo.position }}
+          style={{ objectPosition: photo.position, scale: zoom, transformOrigin: '30% 0%' }}
         />
         <div
           aria-hidden
@@ -37,10 +32,10 @@ export default function HomeStage() {
         />
       </div>
 
-      <header className="relative z-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 pt-5 [text-shadow:0_1px_8px_rgb(0_0_0/0.8)] md:px-14 md:pt-8">
+      <header className="relative z-10 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-5 pt-5 [text-shadow:0_1px_8px_rgb(0_0_0/0.8)] md:px-14 md:pt-8">
         <span className="text-lg font-medium">lehdev.de</span>
-        <div className="flex items-center gap-4 md:gap-6">
-          <nav aria-label="Contact and legal" className="flex gap-3 text-sm md:gap-6 md:text-base">
+        <div className="flex items-center gap-2 md:gap-6">
+          <nav aria-label="Contact and legal" className="flex gap-2.5 text-sm md:gap-6 md:text-base">
             {LEGAL_LINKS.map(({ href, label }) => (
               <Link key={href} href={href} className="py-2 underline-offset-4 hover:underline">
                 {label}
@@ -51,7 +46,7 @@ export default function HomeStage() {
         </div>
       </header>
 
-      <main className="relative flex flex-1 flex-col justify-end px-5 pb-6 pt-[42svh] md:px-14 md:pb-9 md:pt-48">
+      <div className="relative flex flex-1 flex-col justify-end px-5 pb-6 pt-[30svh] md:px-14 md:pb-9 md:pt-48">
         <div className="pointer-events-none flex flex-col gap-4 pb-8 md:flex-row md:items-end md:justify-between md:gap-12 md:pb-10">
           <h1 className="text-[6.5rem] font-medium leading-[0.8] tracking-[-0.035em] md:text-[clamp(8rem,13vw,13rem)]">
             Lars
@@ -64,40 +59,40 @@ export default function HomeStage() {
         <nav aria-label="Chapters" className="relative">
           <div aria-hidden className="animate-draw absolute inset-x-0 top-0 h-px bg-line" />
           <ul className="grid grid-cols-2 md:grid-cols-4">
-            {CHAPTERS.map(({ href, label, blurb }) => {
-              // The chapter the photograph belongs to is marked on the rule.
-              const shown = href === '/biking'
+            {CHAPTERS.map(({ id, label, blurb }) => {
+              const shown = id === selected
               return (
-                <li key={href} className="relative">
+                <li key={id} className="relative pb-3">
                   <span
                     aria-hidden
                     className={`absolute inset-x-0 top-0 h-1 bg-accent ${shown ? 'animate-draw' : 'hidden'}`}
                   />
-                  <Link href={href} className={`group block pt-4 pr-3 md:pt-5 ${shown ? "" : "pb-4"}`}>
+                  <button
+                    type="button"
+                    aria-pressed={shown}
+                    onClick={() => setSelected(id)}
+                    className="group block w-full cursor-pointer pt-4 pr-3 text-left md:pt-5"
+                  >
                     <span
                       className={`block text-2xl font-semibold underline-offset-4 group-hover:underline md:text-3xl ${shown ? 'text-accent' : ''}`}
                     >
                       {label}
                     </span>
-                    <span className="mt-0.5 block text-sm text-soft md:text-base">
-                      {shown ? `This photo: ${photo.name}` : blurb}
-                    </span>
-                  </Link>
-                  {shown && (
-                    <button
-                      type="button"
-                      onClick={() => setCurrent((current + 1) % PHOTOS.length)}
-                      className="cursor-pointer py-2 text-sm underline underline-offset-4 md:text-base"
-                    >
-                      Next bike
-                    </button>
-                  )}
+                    <span className="mt-0.5 block text-sm text-soft md:text-base">{blurb}</span>
+                  </button>
+                  {/* Keeps its space when hidden, so selecting does not move the rule. */}
+                  <a
+                    href={`#${id}`}
+                    className={`inline-block py-2 text-sm underline underline-offset-4 md:text-base ${shown ? '' : 'invisible'}`}
+                  >
+                    See details<span className="sr-only"> about {label}</span>
+                  </a>
                 </li>
               )
             })}
           </ul>
         </nav>
-      </main>
+      </div>
     </div>
   )
 }

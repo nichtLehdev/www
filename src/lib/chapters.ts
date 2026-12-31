@@ -1,30 +1,56 @@
-/** The four chapters of the site, with the pages that belong to each. */
+/**
+ * The four chapters of the home page. Each has a photograph that fills the
+ * opening screen while the chapter is selected.
+ *
+ * Only bike photos exist so far, so three chapters borrow one. To give a
+ * chapter its own picture, put it in public/ and change `photo` here.
+ */
 export const CHAPTERS = [
   {
-    href: '/software',
+    id: 'software',
     label: 'Software',
     blurb: 'Projects and career',
-    pages: [{ href: '/career', label: 'Career' }],
+    photo: {
+      src: '/biking/endurace.jpg',
+      alt: 'Canyon Endurace CF 7 parked at the roadside',
+      position: '50% 58%',
+    },
   },
   {
-    href: '/trumpet',
+    id: 'trumpet',
     label: 'Trumpet',
     blurb: 'Ensembles and gear, soon',
-    pages: [],
+    photo: {
+      src: '/biking/tarmac.jpg',
+      alt: 'Sun setting over a field',
+      position: '30% 0%',
+      // A close crop of the sky, so it does not read as the Biking photo.
+      zoom: 2.4,
+    },
   },
   {
-    href: '/biking',
+    id: 'biking',
     label: 'Biking',
     blurb: 'Road and mountain',
-    pages: [{ href: '/biking/wm-challenge', label: 'WM Challenge' }],
+    photo: {
+      src: '/biking/tarmac.jpg',
+      alt: 'S-Works Tarmac SL8 parked at the roadside',
+      position: '42% 45%',
+    },
   },
   {
-    href: '/photography',
+    id: 'photography',
     label: 'Photography',
     blurb: 'Monthly photo challenge',
-    pages: [{ href: '/photo-challenge', label: 'Photo challenge' }],
+    photo: {
+      src: '/biking/cube.jpg',
+      alt: 'Cube Attention SL in front of snowy mountains',
+      position: '45% 50%',
+    },
   },
-]
+] as const
+
+export type ChapterId = (typeof CHAPTERS)[number]['id']
 
 export const LEGAL_LINKS = [
   { href: '/kontakt', label: 'Kontakt' },

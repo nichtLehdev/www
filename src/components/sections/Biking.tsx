@@ -1,12 +1,12 @@
 import Link from 'next/link'
-import SubpageLayout from '@/components/SubpageLayout'
 import BikeImage from '@/components/BikeImage'
-import { bikes, STRAVA_PROFILE_URL } from './bikes'
-import { galleryImages } from './gallery'
+import { bikes, STRAVA_PROFILE_URL } from '@/app/biking/bikes'
+import { galleryImages } from '@/app/biking/gallery'
+import Section from './Section'
 
-export default function BikingPage() {
+export default function Biking() {
   return (
-    <SubpageLayout title="Biking" subtitle="Road biking, routes, gear." wide>
+    <Section id="biking" title="Biking" subtitle="Road biking, routes, gear.">
       <div className="max-w-2xl">
         <p className="text-xl leading-relaxed text-soft">
           I&apos;ve been riding bikes my whole life and have been into road biking
@@ -16,9 +16,9 @@ export default function BikingPage() {
 
       <div className="mt-10 flex flex-col gap-x-12 gap-y-6 border-y border-line py-6 md:flex-row md:items-center md:justify-between">
         <Link href="/biking/wm-challenge" className="group block">
-          <h2 className="text-2xl font-semibold transition-colors group-hover:text-accent">
+          <h3 className="text-2xl font-semibold transition-colors group-hover:text-accent">
             WM Challenge 2026
-          </h2>
+          </h3>
           <p className="mt-1 text-soft">One World Cup. 34 match days. Every km counts.</p>
         </Link>
         {/* Strava link — embed removed: Strava widgets show 4EC / "content unavailable" since Jan 2026; re-add StravaEmbed when fixed */}
@@ -34,7 +34,7 @@ export default function BikingPage() {
       </div>
 
       <section className="mt-16">
-        <h2 className="mb-8 text-3xl font-semibold">Bikes</h2>
+        <h3 className="mb-8 text-3xl font-semibold">Bikes</h3>
         <ul className="space-y-16 md:space-y-24">
           {bikes.map((bike) => (
             <li key={bike.id}>
@@ -44,7 +44,7 @@ export default function BikingPage() {
                 className="-mx-5 aspect-3/2 md:-mx-14 md:aspect-21/9"
               />
               <div className="mt-4 flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-8">
-                <h3 className="text-2xl font-semibold md:text-4xl">{bike.name}</h3>
+                <h4 className="text-2xl font-semibold md:text-4xl">{bike.name}</h4>
                 <p className="max-w-md text-soft md:text-right">
                   {bike.type && <span className="text-ink">{bike.type}. </span>}
                   {bike.spec}
@@ -57,7 +57,7 @@ export default function BikingPage() {
 
       {galleryImages.length > 0 && (
         <section className="mt-24">
-          <h2 className="mb-8 text-3xl font-semibold">Photos</h2>
+          <h3 className="mb-8 text-3xl font-semibold">Photos</h3>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {galleryImages.map((img, i) => (
               <figure key={i}>
@@ -73,7 +73,7 @@ export default function BikingPage() {
           </div>
         </section>
       )}
-    </SubpageLayout>
+    </Section>
   )
 }
 

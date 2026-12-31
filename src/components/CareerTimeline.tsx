@@ -30,9 +30,9 @@ export default function CareerTimeline({ events }: { events: CareerEvent[] }) {
 
             {/* Content block - minimal, no card */}
             <div className="min-w-0 flex-1 pt-0">
-              <h2 className="text-2xl font-semibold tracking-tight">
+              <h4 className="text-2xl font-semibold tracking-tight">
                 {event.title}
-              </h2>
+              </h4>
               <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <span className="text-base tabular-nums text-soft">
                   {event.date}

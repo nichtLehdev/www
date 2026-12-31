@@ -98,9 +98,9 @@ components:
 
 **Creative North Star: "The Evening Ride"**
 
-Lars's own photographs carry the site, and everything around them is the field they were taken in: a near-black green at evening, a pale green-white at noon, warm paper ink and one low sun. The home page is one full-bleed photograph with the four interests laid out as equal chapters on a single horizon rule.
+Lars's own photographs carry the site, and everything around them is the field they were taken in: a near-black green at evening, a pale green-white at noon, warm paper ink and one low sun. The home page is one long page: a full-screen photograph with the four interests as equal chapters on a single horizon rule, then a section for each chapter below. Selecting a chapter changes the photograph.
 
-Inner pages keep the rule and drop the photograph unless there is real material to show. Structure comes from hairlines, type size and space, not from boxes. The system refuses the portfolio template of an intro followed by a card grid.
+Sections and inner pages keep the rule and drop the photograph unless there is real material to show. Structure comes from hairlines, type size and space, not from boxes. The system refuses the portfolio template of an intro followed by a card grid.
 
 **Key Characteristics:**
 - Photography first, and only real photographs.
@@ -154,7 +154,7 @@ The Strava orange (`#fc4c02`) appears on the Strava mark only and is not a syste
 
 The page gutter is 20px, 56px from 768px up, shared by header, content, footer and the rules between them. Inner pages are a full-height column: header, content (56px above, 80px wide; 96px below), footer. Content sits left-aligned in a 42rem column; photo-led pages take the full width, and bike photographs bleed through the gutter to the viewport edges (3:2 narrow, 21:9 from 768px).
 
-The home page is a single screen (`100svh`). The photograph fills it from 768px up and takes the top 58svh below that. Name and introduction sit at opposite ends above the chapter rule; the four chapters are four columns, two by two on narrow screens. The inner-page header spreads the four chapters across one line when narrow and into four columns from 768px.
+The home page opens on a full screen (`100svh`). The photograph fills it from 768px up and takes the top 52svh below that. Name and introduction sit at opposite ends above the chapter rule; the four chapters are four columns, two by two on narrow screens. Below it, one section per chapter (80px vertical padding, 112px from 768px, hairline between) under a sticky chapter bar that marks the section in view. The sticky bar and the inner-page header spread the four chapters across one line when narrow and into four columns from 768px.
 
 Vertical rhythm steps through 24px, 40px, 64px and 96px. Breakpoints are Tailwind's defaults, with `md` (768px) doing nearly all the work.
 
@@ -185,10 +185,10 @@ Solid ink that warms to amber.
 Quiet wells: `panel` fill, 1px `line` border, 2px corner, 8px 12px, `soft` placeholder. Checkboxes are native, tinted by `accent`. Errors are `danger` text with `role="alert"`.
 
 ### Navigation
-Plain words; underline on hover, offset 4px. The site header is `lehdev.de` and the theme toggle, then the four chapters under a hairline; the current chapter is amber with the 4px segment above it, and its sub-pages list beneath in `soft`, the current one in `ink` and underlined. The footer is a hairline, the handles in `soft` and the legal links.
+Plain words; underline on hover, offset 4px. The site header is `lehdev.de` and the theme toggle, then the four chapters under a hairline; the chapter a page belongs to is amber with the 4px segment above it. Chapter links lead to the sections of the home page. The footer is a hairline, the handles in `soft` and the legal links.
 
 ### Chapter Rule (signature)
-A 1px rule with four equal chapters hanging from it, each a name (600) and a one-line description in `soft`. The chapter in view holds a 4px amber segment and an amber name. On the home photograph it also names the bike shown and offers "Next bike".
+A 1px rule with four equal chapters hanging from it, each a name (600) and a one-line description in `soft`. The chapter in view holds a 4px amber segment and an amber name. On the opening screen each chapter is a button that selects its photograph; the selected one also shows a "See details" link to its section.
 
 ### Rows and boxes
 Lists (projects, tech stack, bikes, stats, challenge days) are separated by space or hairlines. A bordered box (1px, 2px corner, 20px padding) is used only for an actionable unit: a challenge month, or the winner's theme pick with an `accent` border.

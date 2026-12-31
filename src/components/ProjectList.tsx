@@ -5,9 +5,9 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
     <ul className="space-y-10">
       {projects.map((project) => (
         <li key={project.id} className="relative">
-          <h2 className="text-xl font-semibold tracking-tight text-ink">
+          <h4 className="text-xl font-semibold tracking-tight text-ink">
             {project.title}
-          </h2>
+          </h4>
           <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
             {project.period && (
               <span className="text-base tabular-nums text-soft">
