@@ -2,13 +2,11 @@ import Link from 'next/link'
 import SubpageLayout from '@/components/SubpageLayout'
 import { signOut } from '@/app/photo-challenge/actions'
 
-export type Section = 'month' | 'archive' | 'leaderboard' | 'admin'
+export type Section = 'month' | 'past' | 'admin'
 
 const LINKS: { section: Section; href: string; label: string }[] = [
   { section: 'month', href: '/photo-challenge', label: 'This month' },
-  { section: 'archive', href: '/photo-challenge/archive', label: 'Archive' },
-  { section: 'leaderboard', href: '/photo-challenge/leaderboard', label: 'Leaderboard' },
-  { section: 'admin', href: '/photo-challenge/admin', label: 'Admin' },
+  { section: 'past', href: '/photo-challenge/archive', label: 'Past months' },
 ]
 
 /** The frame of every signed-in challenge page: title, then the ways around the challenge. */
@@ -30,7 +28,7 @@ export default function Shell({
       <div className="mb-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-b border-line pb-3 md:mb-10">
         <nav aria-label="Photo challenge">
           <ul className="flex flex-wrap gap-x-6 gap-y-1">
-            {LINKS.filter((link) => link.section !== 'admin' || member.role === 'admin').map((link) => (
+            {LINKS.map((link) => (
               <li key={link.section}>
                 <Link
                   href={link.href}
@@ -45,6 +43,15 @@ export default function Shell({
         </nav>
         <form action={signOut} className="flex items-center gap-3 text-sm text-soft">
           <span>{member.name}</span>
+          {member.role === 'admin' && (
+            <Link
+              href="/photo-challenge/admin"
+              aria-current={current === 'admin' ? 'page' : undefined}
+              className="py-1 underline underline-offset-4 hover:text-accent aria-[current=page]:text-accent"
+            >
+              Admin
+            </Link>
+          )}
           <button type="submit" className="cursor-pointer py-1 underline underline-offset-4 hover:text-accent">
             Sign out
           </button>

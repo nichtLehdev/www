@@ -3,10 +3,19 @@ import { monthName } from '@/lib/photo/time'
 import Photo from '../Photo'
 import Shell from '../Shell'
 import type { Latest } from './Home'
+import Leaderboard, { type Row } from './Leaderboard'
 
-export default function Archive({ member, months }: { member: { name: string; role?: string | null }; months: Latest[] }) {
+export default function Archive({
+  member,
+  months,
+  rows,
+}: {
+  member: { name: string; role?: string | null }
+  months: Latest[]
+  rows: Row[]
+}) {
   return (
-    <Shell title="Archive" subtitle="every month so far" current="archive" member={member}>
+    <Shell title="Past months" subtitle="winners and all-time points" current="past" member={member}>
       {months.length === 0 && <p className="text-soft">No month has finished yet.</p>}
       <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
         {months.map((m) => (
@@ -25,6 +34,12 @@ export default function Archive({ member, months }: { member: { name: string; ro
           </li>
         ))}
       </ul>
+      {rows.length > 0 && (
+        <section id="leaderboard" className="mt-16 scroll-mt-6 md:mt-24">
+          <h2 className="mb-6 text-3xl font-semibold">Leaderboard</h2>
+          <Leaderboard rows={rows} />
+        </section>
+      )}
     </Shell>
   )
 }

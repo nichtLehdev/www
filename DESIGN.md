@@ -194,7 +194,7 @@ A 1px rule with four equal chapters hanging from it, each a name (600) and a one
 Lists (projects, tech stack, bikes, stats, challenge days) are separated by space or hairlines. A bordered box (1px, 2px corner, 20px padding) is used only for the winner's theme pick, with an `accent` border; the upload area is a dashed drop target.
 
 ### Photo Challenge
-Signed-in pages share a compact title and a second hairline navigation (This month, Archive, Leaderboard, Admin), current page in amber. A month is shown on a **Phase Rule**: Submit, Vote, Results as three equal columns on one rule, with the amber 4px segment on the running step. Photographs lead: the ballot shows every entry uncropped in the same box with a sticky bar of the three places, results set the winner large above a grid, and the archive is a grid of winning photos.
+Signed-in pages share a compact title and a second hairline navigation (This month, Past months), current page in amber; Admin is a small link beside Sign out. Past months holds the grid of winning photos with the leaderboard below it. A month is shown on a **Phase Rule**: Submit, Vote, Results as three equal columns on one rule, with the amber 4px segment on the running step. Photographs lead: the ballot shows every entry uncropped in the same box with a sticky bar of the three places, results set the winner large above a grid, and the archive is a grid of winning photos.
 
 ### Motion
 The photograph settles (opacity 0.35 and scale 1.06 to rest, 1.6s) and the rule draws from the left (1.1s after 0.3s), both on `cubic-bezier(0.16, 1, 0.3, 1)`. Hover changes are short color transitions.

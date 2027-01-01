@@ -44,7 +44,7 @@ export default function Results({
   const rest = ranking.filter((e) => !won.includes(e))
 
   return (
-    <Shell title={theme} subtitle={`results, ${monthName(month)}`} current="archive" member={member}>
+    <Shell title={theme} subtitle={`results, ${monthName(month)}`} current="past" member={member}>
       {ranking.length === 0 && <p className="text-soft">Nobody submitted a photo this month.</p>}
       <div className="space-y-14">
         {won.length > 0 && (
