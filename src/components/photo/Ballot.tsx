@@ -3,7 +3,9 @@
 import { useState, useTransition } from 'react'
 import { submitVotes } from '@/app/photo-challenge/actions'
 import type { BallotPhoto } from '@/lib/photo/votes'
-import { button, muted } from './styles'
+import Photo from './Photo'
+import { labelsText, photoSrc } from './images'
+import { button } from './styles'
 
 const POINTS = [3, 2, 1]
 
@@ -46,28 +48,21 @@ export default function Ballot({
     })
   }
 
-  if (photos.length === 0) return <p className={muted}>Nobody submitted a photo this month.</p>
+  if (photos.length === 0) return <p className="text-soft">Nobody submitted a photo this month.</p>
 
   return (
     <div className="space-y-10">
-      <ul className="space-y-8">
+      <ul className="grid gap-x-6 gap-y-10 md:grid-cols-2 2xl:grid-cols-3">
         {photos.map((photo, i) => (
-          <li key={photo.id} className="space-y-2">
-            <a href={`/photo-challenge/image/${photo.id}/web`} target="_blank" className="block">
-              {/* eslint-disable-next-line @next/next/no-img-element -- private image behind a session check */}
-              <img
-                src={`/photo-challenge/image/${photo.id}/web`}
-                alt={`Photo ${i + 1}`}
-                width={photo.width}
-                height={photo.height}
-                loading={i < 2 ? 'eager' : 'lazy'}
-                className="mx-auto h-auto max-h-[75vh] w-auto max-w-full rounded-sm"
-              />
+          <li key={photo.id} className="space-y-3">
+            <a href={photoSrc(photo.id, 'web')} target="_blank" className="block rounded-sm bg-panel">
+              {/* The same box for every photo, and never cropped, so they compare fairly. */}
+              <Photo id={photo.id} alt={`Photo ${i + 1}`} eager={i < 2} className="aspect-[4/3] w-full object-contain" />
             </a>
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="text-sm tabular-nums text-soft">#{i + 1}</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="mr-1 text-lg font-semibold tabular-nums">#{i + 1}</span>
               {photo.own ? (
-                <span className={`text-sm ${muted}`}>Your photo</span>
+                <span className="py-1.5 text-sm text-soft">Your photo</span>
               ) : (
                 ranks.map((points) => (
                   <button
@@ -77,7 +72,7 @@ export default function Ballot({
                     onClick={() => pick(points, photo.id)}
                     // Faded when another photo holds these points. A tap moves them here.
                     title={picks[points] && picks[points] !== photo.id ? 'Move these points here' : undefined}
-                    className={`rounded-sm border border-line px-3 py-1.5 text-sm text-soft aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-ground      ${
+                    className={`cursor-pointer rounded-sm border border-line px-3 py-1.5 text-sm text-soft transition-colors hover:border-ink aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-ground ${
                       picks[points] && picks[points] !== photo.id ? 'opacity-35' : ''
                     }`}
                   >
@@ -85,20 +80,34 @@ export default function Ballot({
                   </button>
                 ))
               )}
-              <span className="ml-auto text-xs text-soft">
-                {[photo.takenOnPhone && 'phone', photo.edited && 'edited'].filter(Boolean).join(', ')}
-              </span>
+              <span className="ml-auto text-xs text-soft">{labelsText(photo)}</span>
             </div>
           </li>
         ))}
       </ul>
 
       {ranks.length > 0 && (
-        <div className="sticky bottom-4 flex flex-wrap items-center gap-3 rounded-sm border border-line bg-panel p-3 shadow-lg">
-          <button type="button" onClick={save} disabled={!complete || pending} className={`${button} disabled:opacity-40`}>
+        <div className="sticky bottom-0 -mx-5 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line bg-panel px-5 py-3 shadow-lg md:-mx-14 md:gap-x-6 md:px-14">
+          {/* The three places, filled as you pick. */}
+          <ol className="flex gap-2 md:gap-3">
+            {ranks.map((points) => {
+              const index = photos.findIndex((p) => p.id === picks[points])
+              return (
+                <li key={points} className="w-14 text-center text-xs text-soft md:w-20">
+                  {index >= 0 ? (
+                    <Photo id={picks[points]} size="thumb" alt={`Photo ${index + 1}`} eager className="h-12 w-full rounded-sm object-cover" />
+                  ) : (
+                    <span className="block h-12 rounded-sm border border-dashed border-line" />
+                  )}
+                  {points} {points === 1 ? 'point' : 'points'}
+                </li>
+              )
+            })}
+          </ol>
+          <button type="button" onClick={save} disabled={!complete || pending} className={button}>
             {pending ? 'Saving…' : 'Save vote'}
           </button>
-          <span role="status" className={`text-sm ${muted}`}>
+          <span role="status" className="text-sm text-soft">
             {message || `${ranks.filter((p) => picks[p]).length} of ${ranks.length} picked`}
           </span>
         </div>

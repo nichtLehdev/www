@@ -3,6 +3,7 @@ import Link from 'next/link'
 import SubpageLayout from '@/components/SubpageLayout'
 import DiscordButton from '@/components/photo/DiscordButton'
 import { muted, secondaryButton } from '@/components/photo/styles'
+import HowItWorks from '@/components/photo/views/HowItWorks'
 import { isInviteOpen } from '@/lib/photo/invites'
 import { getMember } from '@/lib/photo/session'
 
@@ -17,8 +18,9 @@ export default async function InvitePage({ params }: { params: Promise<{ token: 
   const open = !member && (await isInviteOpen(token))
 
   return (
-    <SubpageLayout title="Photo challenge" subtitle="you are invited">
-      <div className="space-y-6">
+    <SubpageLayout title="Photo challenge" subtitle="you are invited" wide>
+      <div className="max-w-3xl space-y-8">
+        <HowItWorks />
         {open ? (
           <>
             <p className={muted}>
@@ -37,7 +39,7 @@ export default async function InvitePage({ params }: { params: Promise<{ token: 
                 ? 'You are already a member.'
                 : 'This invite link has expired or was already used. Ask for a new one.'}
             </p>
-            <Link href="/photo-challenge" className={secondaryButton}>
+            <Link href="/photo-challenge" className={`${secondaryButton} inline-block`}>
               To the photo challenge
             </Link>
           </>

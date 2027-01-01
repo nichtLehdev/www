@@ -1,9 +1,7 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { redirect } from 'next/navigation'
-import SubpageLayout from '@/components/SubpageLayout'
 import Ballot from '@/components/photo/Ballot'
-import { muted, secondaryButton } from '@/components/photo/styles'
+import Shell from '@/components/photo/Shell'
 import { getMonth, phaseOf } from '@/lib/photo/months'
 import { requireMember } from '@/lib/photo/session'
 import { formatDeadline } from '@/lib/photo/time'
@@ -23,16 +21,11 @@ export default async function VotePage({ params }: { params: Promise<{ month: st
   const saved = await myVotes(month.month, member.id)
 
   return (
-    <SubpageLayout title={month.theme} subtitle="vote for your top three">
-      <div className="space-y-6">
-        <Link href="/photo-challenge" className={`${secondaryButton} inline-block`}>
-          Back
-        </Link>
-        <p className={muted}>
-          Give 3, 2 and 1 points. You can change your vote until {formatDeadline(month.voteCloses)}.
-        </p>
-        <Ballot month={month.month} photos={photos} saved={saved} />
-      </div>
-    </SubpageLayout>
+    <Shell title={month.theme} subtitle="vote for your top three" current="month" member={member}>
+      <p className="mb-8 max-w-xl leading-relaxed text-soft">
+        Give 3, 2 and 1 points. You can change your vote until {formatDeadline(month.voteCloses)}.
+      </p>
+      <Ballot month={month.month} photos={photos} saved={saved} />
+    </Shell>
   )
 }

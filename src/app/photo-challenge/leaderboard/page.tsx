@@ -1,7 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import SubpageLayout from '@/components/SubpageLayout'
-import { muted, secondaryButton } from '@/components/photo/styles'
+import Leaderboard from '@/components/photo/views/Leaderboard'
 import { leaderboard } from '@/lib/photo/results'
 import { requireMember } from '@/lib/photo/session'
 
@@ -11,42 +9,6 @@ export const metadata: Metadata = {
 }
 
 export default async function LeaderboardPage() {
-  await requireMember()
-  const rows = await leaderboard()
-
-  return (
-    <SubpageLayout title="Leaderboard" subtitle="all time">
-      <div className="space-y-6">
-        <Link href="/photo-challenge" className={`${secondaryButton} inline-block`}>
-          Back
-        </Link>
-        {rows.length === 0 ? (
-          <p className={muted}>No month has finished yet.</p>
-        ) : (
-          <table className="w-full text-left text-soft">
-            <thead className="text-sm text-soft">
-              <tr>
-                <th className="py-2 font-normal">Place</th>
-                <th className="py-2 font-normal">Name</th>
-                <th className="py-2 text-right font-normal">Points</th>
-                <th className="py-2 text-right font-normal">Wins</th>
-                <th className="py-2 text-right font-normal">Months</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {rows.map((row) => (
-                <tr key={row.userId}>
-                  <td className="py-2">{row.place}.</td>
-                  <td className="py-2">{row.name}</td>
-                  <td className="py-2 text-right tabular-nums">{row.points}</td>
-                  <td className="py-2 text-right tabular-nums">{row.wins}</td>
-                  <td className="py-2 text-right tabular-nums">{row.months}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </div>
-    </SubpageLayout>
-  )
+  const member = await requireMember()
+  return <Leaderboard member={member} rows={await leaderboard()} />
 }

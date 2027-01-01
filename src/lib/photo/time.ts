@@ -36,6 +36,9 @@ export const formatDeadline = (date: Date) =>
     minute: '2-digit',
   }).format(date)
 
+export const formatDay = (date: Date) =>
+  new Intl.DateTimeFormat('en-GB', { timeZone: ZONE, day: 'numeric', month: 'long' }).format(date)
+
 export const monthName = (month: string) =>
   new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
     new Date(`${month}-01T00:00:00Z`),
