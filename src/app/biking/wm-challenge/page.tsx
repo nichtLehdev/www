@@ -33,66 +33,70 @@ export default function WmChallengePage() {
     <SubpageLayout
       title="WM Challenge 2026"
       subtitle="One World Cup. 34 match days. Every km counts."
+      wide
     >
-      {/* Stats overview */}
-      <dl className="mb-12 flex flex-wrap gap-x-8 gap-y-2 border-y border-line py-4">
-        <Stat label="Covered" value={`~${Math.round(totalCovered)} km`} />
-        <Stat label="Not completed" value={`${Math.round(totalTarget - totalCovered)} km`} />
-        <Stat label="Days done" value={`${daysCompleted} / ${spieltage.length}`} />
-        <Stat label="Strava PRs" value={String(totalPRs)} />
-      </dl>
+      {/* Summary in a reading column; the match days below use the full width. */}
+      <div className="max-w-2xl">
+        {/* Stats overview */}
+        <dl className="mb-12 flex flex-wrap gap-x-8 gap-y-2 border-y border-line py-4">
+          <Stat label="Covered" value={`~${Math.round(totalCovered)} km`} />
+          <Stat label="Not completed" value={`${Math.round(totalTarget - totalCovered)} km`} />
+          <Stat label="Days done" value={`${daysCompleted} / ${spieltage.length}`} />
+          <Stat label="Strava PRs" value={String(totalPRs)} />
+        </dl>
 
-      {/* Progress bar */}
-      <div className="mb-12">
-        <div className="mb-2 flex items-baseline justify-between text-sm">
-          <span className="text-soft">
-            {Math.round(totalCovered)} / {Math.round(totalTarget)} km target
-          </span>
-          <span className="text-soft">
-            {Math.round((totalCovered / totalTarget) * 100)}%
-          </span>
+        {/* Progress bar */}
+        <div className="mb-12">
+          <div className="mb-2 flex items-baseline justify-between text-sm">
+            <span className="text-soft">
+              {Math.round(totalCovered)} / {Math.round(totalTarget)} km target
+            </span>
+            <span className="text-soft">
+              {Math.round((totalCovered / totalTarget) * 100)}%
+            </span>
+          </div>
+          <div className="h-2.5 w-full overflow-hidden rounded-full bg-panel">
+            <div
+              className="h-full rounded-full bg-ink transition-all"
+              style={{ width: `${Math.min((totalCovered / totalTarget) * 100, 100)}%` }}
+            />
+          </div>
         </div>
-        <div className="h-2.5 w-full overflow-hidden rounded-full bg-panel">
-          <div
-            className="h-full rounded-full bg-ink transition-all"
-            style={{ width: `${Math.min((totalCovered / totalTarget) * 100, 100)}%` }}
-          />
-        </div>
+
+        {/* Closing note */}
+        <p className="mb-12 text-soft leading-relaxed">
+          That&apos;s a wrap. The World Cup ended on July 19 with Spain beating
+          Argentina 1-0 after extra time. I covered {Math.round(totalCovered)} of{' '}
+          {Math.round(totalTarget)} km, which leaves{' '}
+          {Math.round(totalTarget - totalCovered)} km on the table.
+        </p>
+
+        {/* Rules summary */}
+        <details className="mb-12 border-y border-line">
+          <summary className="cursor-pointer py-3 text-sm font-medium text-soft select-none">
+            How it works
+          </summary>
+          <div className="border-t border-line py-3 text-sm text-soft leading-relaxed space-y-2">
+            <p>
+              Each day&apos;s km target comes from the previous day&apos;s World Cup scores.
+              Scores are concatenated as digits: <strong>1:0</strong> = 10 km, <strong>7:1</strong> = 71 km.
+            </p>
+            <p>
+              On walk days the score is read as a decimal instead: <strong>1:1</strong> = 1.1 km.
+            </p>
+            <p>
+              Unfinished km are <em>banked</em> and must be cleared on a future day.
+            </p>
+          </div>
+        </details>
       </div>
-
-      {/* Closing note */}
-      <p className="mb-12 text-soft leading-relaxed">
-        That&apos;s a wrap. The World Cup ended on July 19 with Spain beating
-        Argentina 1-0 after extra time. I covered {Math.round(totalCovered)} of{' '}
-        {Math.round(totalTarget)} km, which leaves{' '}
-        {Math.round(totalTarget - totalCovered)} km on the table.
-      </p>
-
-      {/* Rules summary */}
-      <details className="mb-12 border-y border-line">
-        <summary className="cursor-pointer py-3 text-sm font-medium text-soft select-none">
-          How it works
-        </summary>
-        <div className="border-t border-line py-3 text-sm text-soft leading-relaxed space-y-2">
-          <p>
-            Each day&apos;s km target comes from the previous day&apos;s World Cup scores.
-            Scores are concatenated as digits: <strong>1:0</strong> = 10 km, <strong>7:1</strong> = 71 km.
-          </p>
-          <p>
-            On walk days the score is read as a decimal instead: <strong>1:1</strong> = 1.1 km.
-          </p>
-          <p>
-            Unfinished km are <em>banked</em> and must be cleared on a future day.
-          </p>
-        </div>
-      </details>
 
       {/* Spieltag log */}
       <section>
         <h2 className="mb-6 text-3xl font-semibold">
           Spieltag Log
         </h2>
-        <ul className="space-y-10">
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,22rem),1fr))] items-start gap-x-8 gap-y-12">
           {spieltage.flatMap((day) => [
             <SpieltagCard key={day.id} day={day} />,
             ...restDays
