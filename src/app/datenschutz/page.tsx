@@ -6,6 +6,13 @@ export default function DatenschutzPage() {
   return (
     <SubpageLayout title="Datenschutz">
       <div className="space-y-4 text-soft leading-relaxed">
+        <h2 className={heading}>Who is responsible</h2>
+        <p>
+          The controller for this website is Lars Lehmann. Contact:{" "}
+          <a href="mailto:lars@lehdev.de" className="underline underline-offset-4 hover:text-accent">
+            lars@lehdev.de
+          </a>
+        </p>
         <h2 className={heading}>Photo challenge accounts</h2>
         <p>
           The photo challenge is a private, invite-only contest. You sign in with
