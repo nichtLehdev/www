@@ -54,7 +54,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={cycle}
       aria-label={`Theme: ${label}. Click to switch.`}
-      className="p-2 -m-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-200/80 dark:hover:bg-slate-800/60 transition-colors"
+      className="p-2 -m-2 rounded-sm text-soft hover:text-ink hover:bg-panel transition-colors"
     >
       <Icon className="w-5 h-5" />
     </button>

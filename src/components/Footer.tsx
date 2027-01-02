@@ -1,30 +1,17 @@
-import Link from "next/link";
-
-const FOOTER_LINKS = [
-  { href: "/impressum", label: "Impressum" },
-  { href: "/datenschutz", label: "Datenschutz" },
-  { href: "/kontakt", label: "Kontakt" },
-] as const;
+import Link from 'next/link'
+import { LEGAL_LINKS } from '@/lib/chapters'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800/60 px-6 py-8">
-      <div className="mx-auto max-w-3xl flex flex-col sm:flex-row items-center justify-between gap-4">
-        <span className="font-mono text-sm text-slate-500">
-          lars.dev · lehdev
-        </span>
-        <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-sm text-slate-600 dark:text-slate-500">
-          {FOOTER_LINKS.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              className="hover:text-slate-900 dark:hover:text-slate-300 transition-colors"
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-      </div>
+    <footer className="mx-5 flex flex-col gap-3 border-t border-line py-8 sm:flex-row sm:items-center sm:justify-between md:mx-14">
+      <span className="text-soft">lars.dev · lehdev · nichtLehdev</span>
+      <nav aria-label="Contact and legal" className="flex flex-wrap gap-x-6 gap-y-1">
+        {LEGAL_LINKS.map(({ href, label }) => (
+          <Link key={href} href={href} className="underline-offset-4 hover:underline">
+            {label}
+          </Link>
+        ))}
+      </nav>
     </footer>
-  );
+  )
 }

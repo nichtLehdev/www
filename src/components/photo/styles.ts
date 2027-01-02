@@ -1,10 +1,10 @@
 export const button =
-  'inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 transition-colors dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200'
+  'inline-flex cursor-pointer items-center justify-center rounded-sm bg-ink px-4 py-2 text-base font-semibold text-ground hover:bg-accent transition-colors disabled:cursor-default disabled:opacity-40'
 
 export const secondaryButton =
-  'rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-200 transition-colors dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800/60'
+  'cursor-pointer rounded-sm border border-line px-3 py-1.5 text-base text-ink hover:border-ink hover:bg-panel transition-colors'
 
 export const input =
-  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900'
+  'w-full rounded-sm border border-line bg-panel px-3 py-2 text-base text-ink placeholder:text-soft'
 
-export const muted = 'text-slate-600 dark:text-slate-400 leading-relaxed'
+export const muted = 'text-soft leading-relaxed'
